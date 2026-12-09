@@ -80,6 +80,21 @@
   .meta-line{font-family:var(--mono);font-size:11px;color:var(--muted);word-break:break-all}
   footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 20px 40px;line-height:1.8}
   code{background:#0b1426;border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-family:var(--mono);font-size:11.5px}
+  .verify-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}
+  @media(max-width:980px){.verify-grid{grid-template-columns:1fr}}
+  .verify-result{border-radius:10px;padding:14px 16px;border:1px solid var(--line);background:var(--panel2);line-height:1.7;min-height:64px}
+  .verify-result.match{border-color:#14532d;background:#0c2419}
+  .verify-result.nomatch{border-color:#7f1d1d;background:#2a1215}
+  .verify-result.busy{border-color:#155e75;background:#08222e}
+  .verify-result .vlabel{font-size:12px;color:var(--muted)}
+  .verify-result .big{font-size:24px;font-weight:800;font-family:var(--mono);margin:2px 0 6px;letter-spacing:.5px}
+  .verify-result.match .big{color:var(--ok)}
+  .verify-result.nomatch .big{color:var(--bad)}
+  .verify-result.busy .big{color:var(--accent);font-size:16px}
+  .verify-result .kvline{font-size:11.5px;color:var(--muted);font-family:var(--mono);word-break:break-all;line-height:1.7}
+  .verify-result .concl{font-size:12.5px;margin-top:6px;line-height:1.7}
+  .verify-result.match .concl{color:#a7f3d0}
+  .verify-result.nomatch .concl{color:#fecaca}
 </style>
 </head>
 <body>
@@ -124,10 +139,10 @@
       <b style="color:var(--fixed)">修复模式 fixed</b>：更正写入块覆盖层，同块取最后一笔已确认；下载恒为 64 MiB。
     </p>
     <div class="btns" style="margin-top:4px">
-      <button class="btn-fixed" onclick="setMode('fixed', event)">① 切换到修复模式（启用修复）</button>
+      <button class="btn-fixed" onclick="setMode('fixed')">① 切换到修复模式（启用修复）</button>
     </div>
     <div class="btns">
-      <button class="btn-legacy" onclick="setMode('legacy', event)">② 回退到旧模式（复现旧故障）</button>
+      <button class="btn-legacy" onclick="setMode('legacy')">② 回退到旧模式（复现旧故障）</button>
       <button class="btn-primary" onclick="recoverTail()">③ 恢复尾部三笔错写</button>
     </div>
     <div id="modeFlash" class="flash"></div>
@@ -215,6 +230,43 @@
     </div>
     <div id="rbSummary" class="meta-line" style="margin-top:10px"></div>
     <pre class="out" id="rbOut" style="display:none"></pre>
+  </section>
+
+  <!-- 整表核验：仪器返检带回的无版本号 64 MiB 表 -->
+  <section class="card col-12" id="verifyCard">
+    <h2>🧾 整表核验 · 找回回执序号（仪器返检表）</h2>
+    <p class="desc">
+      仪器返检只带回一份<b>没有版本号</b>的二进制校准表。请上传与「下载整张表」同格式的
+      <b>64 MiB（67,108,864 字节 = 16384 × 4096 B）整表</b>（<code>original</code>/<code>fixed</code> 下载产物）。
+      服务端在<b>开始接收上传的瞬间</b>固化当时已确认的版本链：回执序号 <b>0</b> 为永不改变的原始表，
+      其后每笔已确认更正对应一版「原表 + 累计覆盖」的完整表。核验按字节从早到晚匹配，
+      显示与上传表<b style="color:var(--ok)">逐字节相同的最早一版的回执序号</b>，原表记为 <b>0</b>。
+      若各块即使都曾出现、却从未在同一版本中同时生效，则显示<b style="color:var(--bad)">无匹配</b>。
+      核验全程流式分块比对（不把整表读入进程内存，RSS 增量 ≤ 32 MiB）；上传期间新更正仍可确认，
+      但只按接收开始时已确认的版本判定；数据卷重启后同一旧表仍查到同一序号。
+    </p>
+    <div class="verify-grid">
+      <div>
+        <form id="verifyForm" action="/api/table/verify" method="post"
+              enctype="multipart/form-data"
+              onsubmit="event.preventDefault(); verifyTable(); return false;">
+          <label for="verifyFile">带回的整表文件（必须恰好 64 MiB 的 .bin）</label>
+          <input type="file" id="verifyFile" name="file"
+                 accept=".bin,application/octet-stream" onchange="onVerifyFileChange()">
+          <div class="hint" id="verifyFileHint">未选择文件。可先用上方「下载 fixed（补正 64 MiB）」取得当前生效表做自检；也可选择仪器带回的下载文件。</div>
+          <div class="btns">
+            <button type="submit" class="btn-primary" id="verifyBtn">🔎 开始核验</button>
+            <button type="button" class="btn-ghost" onclick="loadVersions()">查看已确认版本链</button>
+          </div>
+        </form>
+        <div id="verifyFlash" class="flash"></div>
+      </div>
+      <div>
+        <div id="verifyResult" class="verify-result" style="display:none"></div>
+        <pre class="out" id="verifyOut" style="display:none"></pre>
+      </div>
+    </div>
+    <pre class="out scroll" id="versionsOut" style="display:none;max-height:200px"></pre>
   </section>
 
   <!-- 日志 -->
@@ -365,7 +417,122 @@ async function loadJournal(){
   if(data.ok) showPre($("journalOut"), data.records.length?JSON.stringify(data.records,null,2):"（暂无更正记录）");
   else showPre($("journalOut"),data);
 }
+
+// ---------------------------------------------------------------------- //
+// 整表核验：上传 64 MiB 带回表 -> 最早逐字节相同版本的回执序号
+// ---------------------------------------------------------------------- //
+const VERIFY_TABLE_BYTES = 67108864;  // 64 MiB = 16384 * 4096
+function escapeHtml(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c =>
+    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function onVerifyFileChange(){
+  const f = $("verifyFile").files[0];
+  const hint = $("verifyFileHint");
+  if(!f){ hint.textContent = "未选择文件。"; return; }
+  const okLen = f.size === VERIFY_TABLE_BYTES;
+  hint.innerHTML = "已选择 <b class='mono'>" + escapeHtml(f.name) + "</b> · " +
+    fmtBytes(f.size) + "（" + f.size.toLocaleString() + " B）" +
+    (okLen ? " <span class='tag g'>长度符合 64 MiB</span>"
+           : " <span class='tag o'>长度不符：核验将被拒绝（应为 " + VERIFY_TABLE_BYTES.toLocaleString() + " B）</span>");
+}
+function renderVerifyResult(data, status, elapsedMs){
+  const box = $("verifyResult"), out = $("verifyOut");
+  out.style.display = "block";
+  showPre(out, {http_status: status, elapsed_ms: elapsedMs, ...data});
+  box.style.display = "block";
+  if(!data.ok){
+    box.className = "verify-result nomatch";
+    box.innerHTML = '<div class="vlabel">核验请求被拒绝（HTTP ' + status + '）</div>' +
+      '<div class="big">长度 / 请求错误</div>' +
+      '<div class="concl">' + escapeHtml(data.error || "未知错误") + '</div>';
+    return;
+  }
+  if(data.match){
+    const seq = data.receipt_seq;
+    const v = data.earliest_version || {};
+    box.className = "verify-result match";
+    box.innerHTML =
+      '<div class="vlabel">与上传表逐字节相同的最早一版 · 回执序号</div>' +
+      '<div class="big">#' + seq + (seq === 0 ? ' <span style="font-size:14px;font-family:inherit">（原始表，原表记为 0）</span>' : '') + '</div>' +
+      '<div class="kvline">版本来源：' + escapeHtml(v.source || "-") +
+        (v.block != null ? ' ｜ 块号：' + v.block + ' ｜ 标签：' + escapeHtml(v.tag || "") : " ｜ 永不改变的 table.bin 前 64 MiB") + '</div>' +
+      '<div class="kvline">上传 SHA-256：' + escapeHtml(data.upload_sha256 || "") + '</div>' +
+      '<div class="kvline">接收开始时快照水位 seq=' + data.snapshot_seq +
+        ' ｜ 候选版本 ' + data.candidate_versions + ' 个 ｜ 全部同字节版本 [' + (data.matched_seqs||[]).join(", ") + '] ｜ 耗时 ' + elapsedMs + ' ms</div>' +
+      '<div class="concl">✅ 结论：这份表曾作为回执序号 <b>' + seq + '</b> 的版本完整生效过' +
+        (seq === 0 ? "（即原始未更正表）" : "") + '，校准员可据此决定是否复测。</div>';
+  }else{
+    box.className = "verify-result nomatch";
+    box.innerHTML =
+      '<div class="vlabel">核验结论（快照水位 seq=' + data.snapshot_seq + '，候选 ' + data.candidate_versions + ' 版）</div>' +
+      '<div class="big">无匹配</div>' +
+      '<div class="concl">' + escapeHtml(data.message || "该表与任何已确认版本都不逐字节相同。") + '</div>' +
+      '<div class="kvline" style="margin-top:6px">上传 SHA-256：' + escapeHtml(data.upload_sha256 || "") +
+        ' ｜ 耗时 ' + elapsedMs + ' ms</div>';
+  }
+}
+async function verifyTable(){
+  const f = $("verifyFile").files[0];
+  const flashEl = $("verifyFlash");
+  flashEl.className = "flash"; flashEl.textContent = "";
+  if(!f){ flash(flashEl, "请先选择仪器带回的 64 MiB 整表文件。", "err"); return; }
+  if(f.size !== VERIFY_TABLE_BYTES){
+    flash(flashEl, "长度不符：核验只接受恰好 64 MiB（" + VERIFY_TABLE_BYTES.toLocaleString() +
+      " 字节）的整表；所选文件为 " + f.size.toLocaleString() + " 字节。", "err");
+    renderVerifyResult({ok:false, error:"客户端拦截：文件长度 " + f.size + " != " + VERIFY_TABLE_BYTES + "（长度不符须报错）"}, 0, 0);
+    return;
+  }
+  const btn = $("verifyBtn"); btn.disabled = true;
+  const box = $("verifyResult");
+  box.style.display = "block"; box.className = "verify-result busy";
+  box.innerHTML = '<div class="big">⏳ 正在流式上传并逐块核验 64 MiB …</div>' +
+    '<div class="kvline">服务端在开始接收时固化已确认版本链；核验不缓冲整表，上传期间的新更正不阻塞、也不参与本次判定。</div>';
+  $("verifyOut").style.display = "none";
+  const t0 = performance.now();
+  try{
+    const r = await fetch("/api/table/verify", {
+      method: "POST",
+      headers: {"Content-Type": "application/octet-stream",
+                "X-Filename": encodeURIComponent(f.name)},
+      body: f,
+    });
+    const data = await r.json().catch(() => ({ok:false, error:"非 JSON 响应（HTTP " + r.status + "）"}));
+    const elapsed = Math.round(performance.now() - t0);
+    renderVerifyResult(data, r.status, elapsed);
+    if(data.ok && data.match){
+      flash(flashEl, "核验完成：最早匹配回执序号 = " + data.receipt_seq +
+        (data.receipt_seq === 0 ? "（原表 0）" : ""), "ok");
+      refreshStatus(); loadJournal(); loadVersions();
+    }else if(data.ok === false){
+      flash(flashEl, "核验被拒绝：" + (data.error || ("HTTP " + r.status)), "err");
+    }else{
+      flash(flashEl, "核验完成：无匹配——该表从未作为任一已确认版本完整同时生效。", "err");
+      loadVersions();
+    }
+  }catch(e){
+    renderVerifyResult({ok:false, error:"请求异常：" + e.message}, 0, Math.round(performance.now()-t0));
+    flash(flashEl, "核验请求异常：" + e.message, "err");
+  }finally{
+    btn.disabled = false;
+  }
+}
+async function loadVersions(){
+  const el = $("versionsOut");
+  let data;
+  try{ ({data} = await api("/api/table/versions")); }catch(e){ return; }
+  el.style.display = "block";
+  if(!data.ok){ showPre(el, data); return; }
+  const lines = (data.versions || []).map(v => v.seq === 0
+    ? "回执序号 0        ORIGINAL  原始 64 MiB 样表（table.bin 前 64 MiB，永不改变）"
+    : "回执序号 " + String(v.seq).padStart(6, "0") + "  block=" + String(v.block).padStart(5) +
+      "  tag=" + (v.tag || "-").padEnd(10) + "  source=" + (v.source || "-") +
+      "  sha256=" + (v.sha256 || "").slice(0, 16) + "…");
+  el.textContent = "已确认版本链（接收开始时以此为水位；当前 seq=" + data.watermark_seq +
+    "，共 " + data.count + " 版）\n" + lines.join("\n");
+}
 loadJournal();
+loadVersions();
 </script>
 </body>
 </html>

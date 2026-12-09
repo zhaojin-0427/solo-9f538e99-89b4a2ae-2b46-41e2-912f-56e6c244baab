@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote
 
 from flask import (
     Blueprint,
@@ -18,9 +19,10 @@ from flask import (
     request,
 )
 
-from . import legacy, tablefmt
+from . import legacy, tablefmt, verify
 from .config import ALLOW_RESET, BLOCK_SIZE, TABLE_BLOCKS, TABLE_SIZE
 from .store import Store
+from .verify import VerifyLengthError, snapshot_version_chain, verify_stream
 
 bp = Blueprint("calib", __name__)
 
@@ -75,6 +77,8 @@ def info():
             "POST /api/repair/recover-legacy",
             "GET  /api/table/download?view=current|original|fixed|legacy",
             "GET  /api/table/meta?view=...",
+            "POST /api/table/verify  (上传恰好 64 MiB 整表，返回最早匹配版本的回执序号；原表=0；无匹配=match:false)",
+            "GET  /api/table/versions (已确认版本链：回执序号 0..当前 seq)",
             "GET  /api/blocks/<block>?view=...",
             "GET  /api/journal?limit=50",
             "POST /api/admin/reset {confirm:true} (CALIB_ALLOW_RESET=1)",
@@ -302,6 +306,102 @@ def table_meta():
         "sha256": sha,
         "overridden_blocks": st["corrections"]["overridden_blocks"],
     })
+
+
+# ---------------------------------------------------------------------- #
+# 整表核验：上传无版本号的 64 MiB 带回表，匹配最早已确认版本的回执序号
+# ---------------------------------------------------------------------- #
+@bp.get("/api/table/versions")
+def table_versions():
+    """列出服务当前已确认的版本链（回执序号 0 = 原表，其后每笔更正一版）。"""
+    try:
+        chain = snapshot_version_chain(store())
+    except Exception as exc:  # noqa: BLE001 - 诊断接口失败应返回 JSON 500
+        return error(f"读取版本链失败：{exc}", 500)
+    versions = [verify.version_brief(chain["records"], seq)
+                for seq in chain["versions"]]
+    return jsonify({
+        "ok": True,
+        "table_bytes": TABLE_SIZE,
+        "block_size": BLOCK_SIZE,
+        "watermark_seq": chain["watermark_seq"],
+        "count": len(versions),
+        "versions": versions,
+    })
+
+
+@bp.post("/api/table/verify")
+@bp.post("/api/verify")
+@bp.post("/api/table/version-check")
+def verify_table():
+    """核验上传的整表。
+
+    支持两种上传编码（均为流式、不缓冲整表）：
+
+    * ``application/octet-stream``（页面与脚本默认）：请求体即 64 MiB 整表；
+    * ``multipart/form-data``：文件字段 ``file``（或 ``table``/``upload``）。
+
+    候选版本链在读取请求体**之前**快照：只认服务开始接收上传时已确认的
+    版本；上传期间新确认的更正不影响本次结果，但不会被阻塞。
+    """
+    st = store()
+
+    # 关键时序点：此刻固化版本水位（“服务开始接收上传时已确认的版本”）。
+    # 必须在访问 request.stream / request.files 之前完成。
+    try:
+        chain = snapshot_version_chain(st)
+    except Exception as exc:  # noqa: BLE001
+        return error(f"读取已确认版本链失败：{exc}", 500)
+
+    ctype = (request.content_type or "").lower()
+    filename = unquote(request.headers.get("X-Filename", "") or "")
+
+    if "multipart/form-data" in ctype:
+        up = (
+            request.files.get("file")
+            or request.files.get("table")
+            or request.files.get("upload")
+        )
+        if up is None:
+            return error(
+                "multipart 上传缺少文件字段 file：请上传恰好 64 MiB "
+                f"（{TABLE_SIZE} 字节）的整表 .bin"
+            )
+        stream = up.stream
+        filename = up.filename or filename
+    else:
+        # 原始二进制体：直接流式读取，严禁 request.get_data()（会缓存整表）。
+        declared = request.content_length
+        if declared is not None and declared != TABLE_SIZE:
+            return error(
+                f"整表长度不符：必须恰好 {TABLE_SIZE} 字节（64 MiB），"
+                f"请求声明长度为 {declared} 字节"
+                f"（{declared / 1048576:.3f} MiB）",
+                400,
+                code="length_mismatch",
+                expected_bytes=TABLE_SIZE,
+                received_bytes=declared,
+            )
+        stream = request.stream
+
+    try:
+        result = verify_stream(st, stream, chain)
+    except VerifyLengthError as exc:
+        return error(
+            f"整表长度不符：必须恰好 {exc.expected} 字节（64 MiB），"
+            f"实际收到 {exc.received} 字节",
+            400,
+            code="length_mismatch",
+            expected_bytes=exc.expected,
+            received_bytes=exc.received,
+        )
+    except OSError as exc:
+        return error(f"核验过程中读取校准存储失败：{exc}", 500)
+
+    result["pid"] = os.getpid()
+    if filename:
+        result["upload_filename"] = filename
+    return jsonify(result), 200
 
 
 @bp.get("/api/journal")

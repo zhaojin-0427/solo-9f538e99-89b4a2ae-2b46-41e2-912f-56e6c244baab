@@ -252,3 +252,73 @@ gunicorn gthread 命令在本机启动服务并跑通两轮演练；(c) 用解�
    `strace-live-key-lines.txt`（完整日志已被 `.gitignore` 排除，不影响仓库）。
 5. 本次未执行 `git commit`（用户未要求）；全部交付物在 `/workspace` 工作区，
    如需我可以按仓库约定提交（提交信息将附带 Co-Authored-By 行）。
+
+---
+
+## 10. 增量交付：返检整表核验（无版本号 → 最早回执序号）
+
+需求：仪器返检只带回一份无版本号的 64 MiB 二进制校准表；在校准页加入口上传
+“现有下载格式”的整表，显示与它逐字节相同的**最早一版**对应的回执序号（原表记
+`0`）；各块即使都曾出现、只要从未同时生效就显示无匹配；只认服务开始接收上传时
+已确认的版本，上传期间新更正仍可确认；长度不符须报错；核验期间服务进程峰值
+RSS 较空闲最多增加 32 MiB；页面可经 Docker Compose 启动；重启后旧表仍查到同一
+序号。
+
+### 10.1 实现
+
+- 新增 `calib/verify.py`：
+  - `snapshot_version_chain(store)`：在读取请求体之前短持存储事务锁，固化
+    `store.seq` 水位与 journal 中 `kind=correction` 的有序记录，构造版本序号
+    序列 `[0, seq1, …, seqW]` 与每个块的更正载荷链。
+  - `verify_stream(...)`：上传体按 4 KiB 块流式读取（不缓冲整表、不落地上传
+    副本）；逐块把候选版本按“该块生效来源”分组（原表组 / 每笔同块更正组），
+    每组一次 4 KiB 比较并剪枝失配版本；末尾校验恰好 16384 块且无尾随字节。
+    返回最早存活版本的 `receipt_seq`、全部同字节 `matched_seqs`、快照水位、
+    上传 SHA-256、版本摘要与中文结论；无匹配返回 `match:false`。
+  - `VerifyLengthError` 覆盖短/长两种长度不符。
+- `calib/views.py`：新增 `POST /api/table/verify`（别名 `/api/verify`、
+  `/api/table/version-check`），支持 `application/octet-stream` 原始体（页面
+  默认，`Content-Length` 不符预检 400）与 `multipart/form-data`（字段
+  `file`/`table`/`upload`，Werkzeug 对 >500 KiB 文件自动 spool 到临时盘）；
+  新增 `GET /api/table/versions` 版本链；`/api/info` 端点清单同步。
+- `calib/templates/index.html`：新增「🧾 整表核验 · 找回回执序号」全宽卡片
+  （真实 `<form action="/api/table/verify" method="post"
+  enctype="multipart/form-data">`，文件输入 `name="file"`），前端先做 64 MiB
+  长度提示，再以流式 `fetch` 上传，结果区大字展示 `#序号`（原表标注“记为 0”）
+  或“无匹配”，并展示 SHA/快照水位/候选版本/同字节版本/耗时与完整 JSON；
+  页面加载即拉取版本链。
+- 新增 `tools/verify_check.py`：纯标准库验收工具（重放数据卷构造全部版本向量、
+  自动构造“从未同时生效”跨版本组合、长度用例、同主机 RSS 增量采样）。
+- `README.md` 增补语义、API、时序/并发/持久化/内存设计与调用示例。
+- 未新增第三方依赖；`Dockerfile`/`docker-compose.yml` 无需改动（新模块在
+  `calib/` 与 `tools/` 内，随 `COPY` 进入镜像；compose `config` 渲染校验通过）。
+
+### 10.2 实测结果（本沙箱，Python 3.11 + Flask 3.0.3 + Werkzeug 3.1.9 + gunicorn 27）
+
+- 对归档原卷 `data/`（journal seq 1–4：BAD-A/B 同块 1000、BAD-C@2000、
+  FIX-D@3000；table.bin 尾部另有未恢复的 RB-BAD 槽）直接起服务：
+  原表→`0`；seq1/2/3/4 累积表→分别 `1/2/3/4`；`{BAD-A@1000 + BAD-C@2000}`
+  这张从未同时生效的组合→`match:false`；服务端下载 `fixed` 再核验→`4`、
+  下载 `original`→`0`；核验全程只读，`data/` 状态未被修改。
+- 重启服务（同一数据卷，历史追加到 seq5 后再重启）：`0..5` 全部旧表仍返回
+  同一回执序号，幻影组合仍无匹配。
+- 并发时序（7.8 s 慢速上传 seq4 表，1 MiB/120 ms 分块）：上传途中并发提交
+  block 5000 更正，0.02 s 确认 seq=5、未被核验阻塞；慢核验响应
+  `receipt_seq=4, snapshot_seq=4`（快照钉在接收开始，排除上传期间新更正）；
+  之后同一张 seq4 表再核验→`4`（`snapshot_seq=5`），新 seq5 表→`5`。
+- 长度：100 B、`64MiB+1`、chunked 短体均 HTTP 400 `code=length_mismatch`
+  （带 expected/received）。
+- RSS：10 ms 采样服务 worker `/proc/<pid>/status`，多轮核验（含慢速上传与
+  全部向量）峰值增量 **5.13 MiB**；`tools/verify_check.py` 自测两轮分别
+  **3.92 / 4.24 MiB**，均远低于 32 MiB 预算。
+- 回归：原 `drill/drill.py` 全量 **44/44 通过**（含磁盘峰值 64.047 MiB ≤
+  65 MiB、PID 恒定、暂停下载、模式切换等；为此把页内两个模式按钮的内联调用
+  对齐为演练断言的 `setMode('fixed')`/`setMode('legacy')` 精确串，`setMode`
+  本就兼容无 event 参数）。
+- 新工具 `tools/verify_check.py` 对两份数据卷均 **9/9 通过**；页面内联 JS
+  经 Node + 桩 DOM/mock fetch 的 17 项运行时断言全部通过（匹配 seq4/seq0/
+  无匹配/服务端长度错误/客户端长度拦截/请求编码与渲染）；全部 Python 文件
+  `py_compile` 通过；`docker-compose config` 退出 0。
+- 未闭环项与基线一致：本沙箱无 Docker 守护进程（无 `/var/run/docker.sock`、
+  无 `docker` CLI），未实际 `docker compose up --build`；编排配置已用随仓库
+  的 Compose v2.29.7 二进制校验渲染。
