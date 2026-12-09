@@ -1,0 +1,16 @@
+.git
+.gitignore
+.toolchain/
+data/
+data-live-strace/
+run-data/
+evidence/
+drill-artifacts/
+**__pycache__/
+*.pyc
+*.tmp
+.pytest_cache/
+.venv/
+venv/
+*.deb
+*.html.bak

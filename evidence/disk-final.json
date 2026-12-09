@@ -1,0 +1,18 @@
+{
+  "data_dir": "/workspace/data",
+  "accounting": {
+    "files": 9,
+    "apparent_bytes": 67143162,
+    "allocated_bytes": 67158016
+  },
+  "disk_usage": {
+    "total_bytes": 499694788608,
+    "used_bytes": 390193119232,
+    "free_bytes": 84043292672
+  },
+  "budget_bytes": 68157440,
+  "peak_allocated_mib": 64.047,
+  "peak_apparent_mib": 64.033,
+  "within_65mib_budget": true,
+  "headroom_bytes": 999424
+}

@@ -1,0 +1,4 @@
+=== drill readback: legacy tail slots ===
+slot=0 offset=67108864 tag=BAD-A intended_block=1000 match_payload=True parsed_tag=BAD-A parsed_block=1000 crc_ok=True sha=89585a8464dd86f7f38270da746f6a923ae4e5693c8c35821d15cb8b2a4686a8
+slot=1 offset=67112960 tag=BAD-B intended_block=1000 match_payload=True parsed_tag=BAD-B parsed_block=1000 crc_ok=True sha=ee4c964d2ec49b0197a50ba3d4e58168392bc081617c0984fc571807a8a96ae3
+slot=2 offset=67117056 tag=BAD-C intended_block=2000 match_payload=True parsed_tag=BAD-C parsed_block=2000 crc_ok=True sha=23d186582b49a1c2b78955e43c6a8730393ea790c48e1be68178d62c3b8d48ea

@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>测量台校准页 · 4 KiB 块更正 / 64 MiB 整表下载</title>
+<style>
+  :root{
+    --bg:#0f172a; --panel:#111c33; --panel2:#0b1426; --line:#243352;
+    --txt:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --ok:#34d399;
+    --warn:#fbbf24; --bad:#f87171; --legacy:#fb923c; --fixed:#34d399;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+       background:linear-gradient(180deg,#0b1224,#0f172a 240px);color:var(--txt);font-size:14px}
+  header{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;
+         align-items:center;gap:14px;background:rgba(11,20,38,.85);position:sticky;top:0;z-index:10;backdrop-filter:blur(6px)}
+  header h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.5px}
+  header .sub{color:var(--muted);font-size:12px}
+  .pill{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;
+        font-weight:700;font-size:12px;border:1px solid var(--line);background:var(--panel2)}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+  .pill.legacy{color:var(--legacy);border-color:#7c4a1e;background:#2a1a0c}
+  .pill.legacy .dot{background:var(--legacy);box-shadow:0 0 8px var(--legacy)}
+  .pill.fixed{color:var(--fixed);border-color:#14532d;background:#0c2419}
+  .pill.fixed .dot{background:var(--fixed);box-shadow:0 0 8px var(--fixed)}
+  .spacer{flex:1}
+  .pid{font-family:var(--mono);color:var(--muted);font-size:12px}
+  main{padding:20px 24px 60px;max-width:1280px;margin:0 auto;display:grid;gap:16px;
+       grid-template-columns:repeat(12,1fr)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+        box-shadow:0 6px 24px rgba(0,0,0,.25)}
+  .card h2{margin:0 0 4px;font-size:15px;display:flex;align-items:center;gap:8px}
+  .card .desc{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 12px}
+  .col-4{grid-column:span 4}.col-5{grid-column:span 5}.col-6{grid-column:span 6}
+  .col-7{grid-column:span 7}.col-8{grid-column:span 8}.col-12{grid-column:span 12}
+  @media(max-width:980px){.col-4,.col-5,.col-6,.col-7,.col-8{grid-column:span 12}}
+  label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+  input[type=number],input[type=text],textarea,select{
+    width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--txt);
+    border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit}
+  textarea{font-family:var(--mono);font-size:11px;resize:vertical;min-height:74px}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+  .row>div{flex:1;min-width:140px}
+  button,.btn{cursor:pointer;border:1px solid var(--line);background:#1b2a4a;color:var(--txt);
+       border-radius:8px;padding:9px 14px;font-size:13px;font-weight:600;text-decoration:none;
+       display:inline-flex;align-items:center;gap:7px;transition:.15s}
+  button:hover,.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+  button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+  .btn-primary{background:#0e7490;border-color:#155e75;color:#ecfeff}
+  .btn-fixed{background:#065f46;border-color:#047857;color:#d1fae5}
+  .btn-legacy{background:#7c2d12;border-color:#9a3412;color:#ffedd5}
+  .btn-ghost{background:transparent}
+  .btn-danger{background:#7f1d1d;border-color:#991b1b;color:#fee2e2}
+  .btns{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+  pre.out{background:#060d1d;border:1px solid var(--line);border-radius:8px;padding:10px 12px;
+       font-family:var(--mono);font-size:11px;line-height:1.55;max-height:300px;overflow:auto;
+       white-space:pre-wrap;word-break:break-all;margin:10px 0 0;color:#cbd5e1}
+  pre.out .ok{color:var(--ok)}pre.out .bad{color:var(--bad)}pre.out .warn{color:var(--warn)}
+  table.kv{width:100%;border-collapse:collapse;font-size:12.5px}
+  table.kv td{padding:5px 4px;border-bottom:1px dashed #1c2b49;vertical-align:top}
+  table.kv td.k{color:var(--muted);width:42%}
+  table.kv td.v{font-family:var(--mono);word-break:break-all}
+  .tag{font-family:var(--mono);font-size:11px;padding:1px 7px;border-radius:5px;background:#16233f;
+       border:1px solid var(--line);color:var(--accent)}
+  .tag.g{color:var(--ok);border-color:#14532d;background:#0c2419}
+  .tag.o{color:var(--legacy);border-color:#7c4a1e;background:#2a1a0c}
+  .radio-row{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 2px}
+  .radio-row label{display:inline-flex;align-items:center;gap:6px;color:var(--txt);margin:0;cursor:pointer}
+  .hint{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.6}
+  .flash{font-size:12px;padding:8px 11px;border-radius:8px;margin-top:10px;display:none;line-height:1.6}
+  .flash.show{display:block}
+  .flash.ok{background:#0c2419;border:1px solid #14532d;color:#a7f3d0}
+  .flash.err{background:#2a1215;border:1px solid #7f1d1d;color:#fecaca}
+  .mono{font-family:var(--mono)}
+  .scroll{max-height:260px;overflow:auto}
+  a.dl{margin-top:8px}
+  .meta-line{font-family:var(--mono);font-size:11px;color:var(--muted);word-break:break-all}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 20px 40px;line-height:1.8}
+  code{background:#0b1426;border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-family:var(--mono);font-size:11.5px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>🛠️ 测量台校准页 <span class="tag">Flask · Linux</span></h1>
+    <div class="sub">按块号提交 4 KiB 校准更正 · 仪器下载 64 MiB 整张二进制表 · 切换 / 回退热生效</div>
+  </div>
+  <span id="modePill" class="pill legacy"><span class="dot"></span><span id="modeText">legacy（旧模式）</span></span>
+  <span class="pill"><span class="dot" id="healthDot"></span><span id="healthText">状态查询中…</span></span>
+  <span class="spacer"></span>
+  <span class="pid">service PID: <b id="pidText">-</b></span>
+  <span class="pid" id="uptimeText"></span>
+</header>
+
+<main>
+  <!-- 状态 -->
+  <section class="card col-4">
+    <h2>📡 服务与存储状态</h2>
+    <p class="desc">每 2 秒轮询 <code>/api/status</code>。切换与回退不重启进程，PID 保持不变。</p>
+    <table class="kv" id="statusTable">
+      <tr><td class="k">运行模式</td><td class="v" id="stMode">-</td></tr>
+      <tr><td class="k">4 KiB 块数 / 表标称长</td><td class="v" id="stBlocks">-</td></tr>
+      <tr><td class="k">table.bin 实际长度</td><td class="v" id="stRaw">-</td></tr>
+      <tr><td class="k">旧模式错写次数</td><td class="v" id="stLegacy">-</td></tr>
+      <tr><td class="k">修复提交序号 / 覆盖块</td><td class="v" id="stSeq">-</td></tr>
+      <tr><td class="k">被更正块号</td><td class="v" id="stOverrides">-</td></tr>
+      <tr><td class="k">数据目录实占 (st_blocks)</td><td class="v" id="stDisk">-</td></tr>
+      <tr><td class="k">卷可用空间</td><td class="v" id="stFree">-</td></tr>
+    </table>
+    <div class="btns">
+      <button class="btn-ghost" onclick="refreshStatus()">立即刷新</button>
+      <button class="btn-danger" id="resetBtn" onclick="resetData()">重置演练数据</button>
+    </div>
+  </section>
+
+  <!-- 切换 / 回退 -->
+  <section class="card col-4">
+    <h2>🔀 模式切换与回退</h2>
+    <p class="desc">
+      <b style="color:var(--legacy)">旧模式 legacy</b>：回执成功但块号被忽略，4 KiB 载荷 O_APPEND 到表尾，原系数不变、文件变长。<br>
+      <b style="color:var(--fixed)">修复模式 fixed</b>：更正写入块覆盖层，同块取最后一笔已确认；下载恒为 64 MiB。
+    </p>
+    <div class="btns" style="margin-top:4px">
+      <button class="btn-fixed" onclick="setMode('fixed', event)">① 切换到修复模式（启用修复）</button>
+    </div>
+    <div class="btns">
+      <button class="btn-legacy" onclick="setMode('legacy', event)">② 回退到旧模式（复现旧故障）</button>
+      <button class="btn-primary" onclick="recoverTail()">③ 恢复尾部三笔错写</button>
+    </div>
+    <div id="modeFlash" class="flash"></div>
+    <pre class="out" id="modeOut" style="display:none"></pre>
+  </section>
+
+  <!-- 提交更正 -->
+  <section class="card col-4">
+    <h2>✍️ 提交 4 KiB 更正块</h2>
+    <p class="desc">块号范围 0–16383（64 MiB / 4 KiB）。当前模式决定写入路径。</p>
+    <div class="row">
+      <div>
+        <label>块号 block</label>
+        <input type="number" id="blkNum" value="1000" min="0" max="16383" step="1">
+      </div>
+      <div style="flex:2">
+        <label>载荷来源</label>
+        <select id="payloadKind" onchange="onKindChange()">
+          <option value="seed">服务端生成特征块（含块头/标签/CRC）</option>
+          <option value="hex">粘贴 4096 字节 Hex（8192 字符）</option>
+          <option value="file">上传恰好 4096 字节的 .bin 文件</option>
+        </select>
+      </div>
+    </div>
+    <div id="seedBox">
+      <label>标签 tag（≤16 字符，写入块头）</label>
+      <input type="text" id="seedTag" value="UI-FIX" maxlength="16">
+    </div>
+    <div id="hexBox" style="display:none">
+      <label>Hex 载荷（可含空白）</label>
+      <textarea id="hexData" placeholder="8192 个十六进制字符，对应 4096 字节"></textarea>
+    </div>
+    <div id="fileBox" style="display:none">
+      <label>4 KiB 二进制文件</label>
+      <input type="file" id="binFile" accept=".bin,application/octet-stream">
+    </div>
+    <div class="btns">
+      <button class="btn-primary" id="submitBtn" onclick="submitCorrection()">提交更正</button>
+    </div>
+    <div id="submitFlash" class="flash"></div>
+    <pre class="out" id="submitOut" style="display:none"></pre>
+  </section>
+
+  <!-- 下载 -->
+  <section class="card col-5">
+    <h2>⬇️ 下载整张表（仪器侧）</h2>
+    <p class="desc">四种视图：<code>original</code> 恒为原始 64 MiB 前缀；<code>fixed</code> 为原表+覆盖拼装的补正表；<code>legacy</code> 为旧模式原始文件（含追加尾部）；<code>current</code> 跟随当前模式。下载响应带 Content-Length，可中途暂停。</p>
+    <div class="btns">
+      <a class="btn btn-primary dl" href="/api/table/download?view=current" download>下载 current</a>
+      <a class="btn dl" href="/api/table/download?view=original" download>下载 original（原表 64 MiB）</a>
+      <a class="btn btn-fixed dl" href="/api/table/download?view=fixed" download>下载 fixed（补正 64 MiB）</a>
+      <a class="btn btn-legacy dl" href="/api/table/download?view=legacy" download>下载 legacy（含追加）</a>
+    </div>
+    <div class="btns">
+      <button class="btn-ghost" onclick="loadMeta('current')">校验 current 哈希</button>
+      <button class="btn-ghost" onclick="loadMeta('original')">校验 original 哈希</button>
+      <button class="btn-ghost" onclick="loadMeta('fixed')">校验 fixed 哈希</button>
+      <button class="btn-ghost" onclick="loadMeta('legacy')">校验 legacy 哈希</button>
+    </div>
+    <pre class="out" id="metaOut" style="display:none"></pre>
+  </section>
+
+  <!-- 块读回 -->
+  <section class="card col-7">
+    <h2>🔍 按块读回字节（定位/核对）</h2>
+    <p class="desc">返回该块 4096 字节的 SHA-256、块头解析（magic / block_id / seq / tag / CRC）与完整 Hex。</p>
+    <div class="row">
+      <div style="flex:1">
+        <label>块号</label>
+        <input type="number" id="rbBlock" value="1000" min="0" max="16383">
+      </div>
+      <div style="flex:1">
+        <label>视图</label>
+        <select id="rbView">
+          <option value="current">current（跟随模式）</option>
+          <option value="original">original（原始前缀）</option>
+          <option value="fixed">fixed（覆盖拼装）</option>
+          <option value="legacy">legacy（原始文件偏移）</option>
+        </select>
+      </div>
+      <div style="flex:0 0 auto">
+        <label>&nbsp;</label>
+        <button class="btn-primary" onclick="readBlock()">读回</button>
+      </div>
+    </div>
+    <div id="rbSummary" class="meta-line" style="margin-top:10px"></div>
+    <pre class="out" id="rbOut" style="display:none"></pre>
+  </section>
+
+  <!-- 日志 -->
+  <section class="card col-12">
+    <h2>📜 更正日志（overlay/journal.jsonl，最后 50 条）</h2>
+    <div class="btns" style="margin-top:0">
+      <button class="btn-ghost" onclick="loadJournal()">刷新日志</button>
+      <span class="hint">修复模式每笔确认追加一条不可变记录；同块序号最大者为最后一笔已确认更正。</span>
+    </div>
+    <pre class="out scroll" id="journalOut" style="display:none"></pre>
+  </section>
+</main>
+
+<footer>
+  演练：<code>python3 drill/drill.py --base-url http://127.0.0.1:8080 --reset --data-dir ./data</code><br>
+  启动：<code>docker compose up --build</code> ｜ 证据与实测结论见 <code>REPORT.md</code> 与 <code>evidence/</code>
+</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const fmtBytes = (n) => {
+  if (n == null) return "-";
+  const u = ["B","KiB","MiB","GiB"]; let i=0,v=n;
+  while (v>=1024 && i<u.length-1){v/=1024;i++;}
+  return v.toFixed(i?2:0)+" "+u[i]+" ("+n.toLocaleString()+" B)";
+};
+function flash(el, msg, kind){ el.className = "flash show " + (kind||"ok"); el.textContent = msg; }
+function showPre(el, obj){ el.style.display="block"; el.textContent = typeof obj==="string"?obj:JSON.stringify(obj,null,2); }
+
+async function api(path, opts){
+  const r = await fetch(path, opts);
+  let data=null; try{ data = await r.json(); }catch(e){ data = {ok:false, error:"非 JSON 响应 "+r.status}; }
+  if(!r.ok && data.ok !== false){ data.ok=false; data.error = data.error||("HTTP "+r.status); }
+  return {status:r.status, data};
+}
+
+let firstTs = Date.now();
+async function refreshStatus(){
+  try{
+    const {data} = await api("/api/status");
+    if(!data.ok) throw new Error(data.error||"status failed");
+    $("pidText").textContent = data.pid || data.service_pid;
+    const pill = $("modePill");
+    pill.className = "pill " + (data.mode==="fixed"?"fixed":"legacy");
+    $("modeText").textContent = data.mode==="fixed" ? "fixed（修复模式）" : "legacy（旧模式）";
+    $("stMode").innerHTML = '<span class="tag '+(data.mode==="fixed"?"g":"o")+'">'+data.mode+"</span>";
+    $("stBlocks").textContent = data.table_blocks + " 块 × " + data.block_size + " B = " + fmtBytes(data.nominal_table_bytes);
+    $("stRaw").textContent = fmtBytes(data.table.raw_size) + (data.table.grown_bytes?(" （超出标称 "+fmtBytes(data.table.grown_bytes)+"）"):"");
+    $("stLegacy").textContent = data.corrections.legacy_write_count + " 笔";
+    $("stSeq").textContent = "seq=" + data.corrections.committed_seq + "；覆盖块 " + data.corrections.overridden_block_count + " 个";
+    $("stOverrides").textContent = data.corrections.overridden_blocks.length ? data.corrections.overridden_blocks.join(", ") : "（无）";
+    $("stDisk").textContent = fmtBytes(data.disk.allocated_bytes) + " / 预算 " + fmtBytes(data.disk_budget_bytes);
+    $("stFree").textContent = data.disk.volume && data.disk.volume.free_bytes!=null ? fmtBytes(data.disk.volume.free_bytes) : "-";
+    $("healthDot").style.background = "var(--ok)"; $("healthDot").style.boxShadow="0 0 8px var(--ok)";
+    $("healthText").textContent = "状态查询正常 " + new Date().toLocaleTimeString();
+    const up = Math.floor((Date.now()-firstTs)/1000);
+    $("uptimeText").textContent = "本页会话 " + Math.floor(up/60) + "m" + (up%60) + "s";
+    $("resetBtn").style.display = data.reset_allowed ? "inline-flex" : "none";
+  }catch(e){
+    $("healthDot").style.background = "var(--bad)"; $("healthDot").style.boxShadow="0 0 8px var(--bad)";
+    $("healthText").textContent = "状态查询失败：" + e.message;
+  }
+}
+setInterval(refreshStatus, 2000); refreshStatus();
+
+async function setMode(mode, ev){
+  const btn = ev && ev.target; if(btn){btn.disabled=true;}
+  const {data} = await api("/api/mode",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode})});
+  if(btn){btn.disabled=false;}
+  showPre($("modeOut"), data);
+  if(data.ok){ flash($("modeFlash"), "已切换到 "+mode+"，服务 PID 保持 "+data.pid+"（无重启）。", "ok"); refreshStatus(); }
+  else flash($("modeFlash"), "切换失败："+(data.error||""), "err");
+}
+async function recoverTail(){
+  const {data} = await api("/api/repair/recover-legacy",{method:"POST"});
+  showPre($("modeOut"), data);
+  if(data.ok){ flash($("modeFlash"), "尾部错写恢复 "+data.recovered_count+" 笔；同块最后一笔已确认生效。", "ok"); refreshStatus(); loadJournal(); }
+  else flash($("modeFlash"), "恢复失败："+(data.error||""), "err");
+}
+async function resetData(){
+  if(!confirm("确认重置演练数据？将重建 64 MiB 原始样表并清空覆盖层/日志，模式回到 legacy。")) return;
+  const {data} = await api("/api/admin/reset",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({confirm:true})});
+  showPre($("modeOut"), data);
+  flash($("modeFlash"), data.ok?"演练数据已重置为初始状态。":"重置失败："+(data.error||""), data.ok?"ok":"err");
+  refreshStatus();
+}
+
+function onKindChange(){
+  const k=$("payloadKind").value;
+  $("seedBox").style.display = k==="seed"?"block":"none";
+  $("hexBox").style.display = k==="hex"?"block":"none";
+  $("fileBox").style.display = k==="file"?"block":"none";
+}
+async function submitCorrection(){
+  const block = parseInt($("blkNum").value,10);
+  if(!Number.isInteger(block)||block<0||block>=16384){ flash($("submitFlash"),"块号必须是 0..16383 整数","err"); return; }
+  const kind=$("payloadKind").value;
+  const btn=$("submitBtn"); btn.disabled=true;
+  let opts;
+  try{
+    if(kind==="seed"){
+      opts={method:"POST",headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({block, seed:Date.now()&0xffffffff, tag:$("seedTag").value||("UI-"+block)})};
+    }else if(kind==="hex"){
+      const hex=$("hexData").value.replace(/\s+/g,"");
+      if(!/^[0-9a-fA-F]{8192}$/.test(hex)){ flash($("submitFlash"),"Hex 必须恰好 8192 个字符（4096 字节）","err"); btn.disabled=false; return; }
+      opts={method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({block,data_hex:hex})};
+    }else{
+      const f=$("binFile").files[0];
+      if(!f){ flash($("submitFlash"),"请选择 4096 字节文件","err"); btn.disabled=false; return; }
+      if(f.size!==4096){ flash($("submitFlash"),"文件必须恰好 4096 字节，实际 "+f.size,"err"); btn.disabled=false; return; }
+      const fd=new FormData(); fd.append("block",String(block)); fd.append("file",f);
+      opts={method:"POST",body:fd};
+    }
+    const {status,data}=await api("/api/corrections",opts);
+    showPre($("submitOut"), {http_status:status, ...data});
+    if(data.ok){
+      const legacy = data.mode==="legacy";
+      flash($("submitFlash"), legacy
+        ? "旧模式回执成功：但载荷被追加到 EOF（"+data.table_size_before+" → "+data.table_size_after+"），目标块 "+block+" 未改写。"
+        : "修复模式已确认：seq="+data.receipt.seq+"，逻辑偏移="+data.logical_offset+"，同块最后一笔生效。",
+        legacy?"err":"ok");
+      refreshStatus(); loadJournal();
+    }else{
+      flash($("submitFlash"),"提交被拒绝："+(data.error||("HTTP "+status)),"err");
+    }
+  }catch(e){ flash($("submitFlash"),"请求异常："+e.message,"err"); }
+  finally{ btn.disabled=false; }
+}
+
+async function loadMeta(view){
+  const {data}=await api("/api/table/meta?view="+encodeURIComponent(view));
+  showPre($("metaOut"), data.ok?data:{error:data.error});
+}
+async function readBlock(){
+  const b=parseInt($("rbBlock").value,10), v=$("rbView").value;
+  const {status,data}=await api("/api/blocks/"+b+"?view="+encodeURIComponent(v));
+  if(!data.ok){ showPre($("rbOut"),data); $("rbSummary").textContent=""; return; }
+  const h=data.header;
+  $("rbSummary").innerHTML = "块 "+data.block+" · 视图 "+data.view+" · 来源 "+data.source+
+    " · sha256 <span class='mono'>"+data.sha256+"</span>"+
+    " · magic_ok="+h.magic_ok+" crc_ok="+h.crc_ok+" tag=<span class='tag'>"+(h.tag||"")+"</span> seq="+h.record_seq;
+  $("rbOut").style.display="block";
+  $("rbOut").textContent = "header = "+JSON.stringify(h,null,2)+"\n\ndata_hex (4096 B) =\n"+data.data_hex;
+}
+async function loadJournal(){
+  const {data}=await api("/api/journal?limit=50");
+  if(data.ok) showPre($("journalOut"), data.records.length?JSON.stringify(data.records,null,2):"（暂无更正记录）");
+  else showPre($("journalOut"),data);
+}
+loadJournal();
+</script>
+</body>
+</html>

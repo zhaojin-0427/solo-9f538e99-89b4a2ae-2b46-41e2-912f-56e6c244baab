@@ -1,0 +1,25 @@
+# strace 关键行摘录（完整日志见 strace-legacy.log，PID 369 = tools/legacy_writer_cli.py）
+# 判据：三次 openat 均带 O_APPEND；write 的块头含 block_id(LE) 与 TAG；
+#       open 与 write 之间没有 lseek(3, block*4096)，文件 st_size 每次 +4096。
+
+369   23:49:19.202413 newfstatat(AT_FDCWD, "/workspace/data", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.202482 newfstatat(AT_FDCWD, "/workspace/data/table.bin", {st_mode=S_IFREG|0644, st_size=67108864, ...}, 0) = 0
+369   23:49:19.202520 newfstatat(AT_FDCWD, "/workspace/data/table.bin", {st_mode=S_IFREG|0644, st_size=67108864, ...}, 0) = 0
+369   23:49:19.202558 openat(AT_FDCWD, "/workspace/data/table.bin", O_WRONLY|O_CREAT|O_APPEND|O_CLOEXEC, 0644) = 3
+369   23:49:19.202598 write(3, "CALBLK01\350\3\0\0\1\0\0\0\1\0\0\0\0\0\0\0BAD-A\0\0\0\0\0\0\0\0\0\0\0\243\311(\251\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\303)\22ZG\30\317\261\334\372\243~\372ll\327\27\210\3065\243%\205\364'\266\372\3779[\232\235\251,\240*\355\227\26\3679\357X\2024\375\206\216\234\327\222\334(\251\20L!K\tC\371\357\177\333\322\316\243\325\\\271\374\261\374a\0\303[XJg[\0[~C\243C\1\2ll5\6.k}\267H6\237wZ\221\303\204\362]\276o*\255\257\\`\3603\23\334\177\30\323[\360S\355\363\220\223"..., 4096) = 4096
+369   23:49:19.202655 fsync(3)          = 0
+369   23:49:19.203847 newfstatat(AT_FDCWD, "/workspace/data/table.bin", {st_mode=S_IFREG|0644, st_size=67112960, ...}, 0) = 0
+369   23:49:19.203975 newfstatat(AT_FDCWD, "/workspace/data", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.204018 newfstatat(AT_FDCWD, "/workspace/data/table.bin", {st_mode=S_IFREG|0644, st_size=67112960, ...}, 0) = 0
+369   23:49:19.204054 newfstatat(AT_FDCWD, "/workspace/data/table.bin", {st_mode=S_IFREG|0644, st_size=67112960, ...}, 0) = 0
+369   23:49:19.204091 openat(AT_FDCWD, "/workspace/data/table.bin", O_WRONLY|O_CREAT|O_APPEND|O_CLOEXEC, 0644) = 3
+369   23:49:19.204128 write(3, "CALBLK01\350\3\0\0\1\0\0\0\2\0\0\0\0\0\0\0BAD-B\0\0\0\0\0\0\0\0\0\0\0c\362%>\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\254\307\343\323\232\327\3456\263\322\1s\4\334`\317\370\3334\2615\333D\5@g\20\235\351 \371#[\302=^\352\213\314#\210\0101W\265\361\240\224\16\376\220'T\341P\271\266)\216\367\6OByN\370q\f\4\30\374\243\202\241\367\354wKU\367\257\350V\332\2356\234\26\v\243\307|\325\3\30\326[\34\236u\327\243\350(\241\247\221\217kI\275H\333v\177\0D\212y\263\327\33R\27\34\262\374s"..., 4096) = 4096
+369   23:49:19.204177 fsync(3)          = 0
+369   23:49:19.205083 newfstatat(AT_FDCWD, "/workspace/data/table.bin", {st_mode=S_IFREG|0644, st_size=67117056, ...}, 0) = 0
+369   23:49:19.205237 newfstatat(AT_FDCWD, "/workspace/data", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.205308 newfstatat(AT_FDCWD, "/workspace/data/table.bin", {st_mode=S_IFREG|0644, st_size=67117056, ...}, 0) = 0
+369   23:49:19.205377 newfstatat(AT_FDCWD, "/workspace/data/table.bin", {st_mode=S_IFREG|0644, st_size=67117056, ...}, 0) = 0
+369   23:49:19.205445 openat(AT_FDCWD, "/workspace/data/table.bin", O_WRONLY|O_CREAT|O_APPEND|O_CLOEXEC, 0644) = 3
+369   23:49:19.205508 write(3, "CALBLK01\320\7\0\0\1\0\0\0\3\0\0\0\0\0\0\0BAD-C\0\0\0\0\0\0\0\0\0\0\0002\242\370+\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0y\2338\3440]:\357g%\251[\273+ p-\363\32\216E\233\260,\342\311\362m\341\234~r\264\236x\240d\225-\16\303\244N\300\276i\215*\220<;W\350\333X\300\37\310\17\317\312\310\372#o{&:/\215\0\310\10\353).\245U\270\245\313ZqE\361x4\302\345u2\333+\335\332\177n\254Q\340&'\200:\320#\t\267&\255~\366\24\317<\236\236T\300\261\3l\5\4\372\212\367\\"..., 4096) = 4096
+369   23:49:19.205577 fsync(3)          = 0
+369   23:49:19.206513 newfstatat(AT_FDCWD, "/workspace/data/table.bin", {st_mode=S_IFREG|0644, st_size=67121152, ...}, 0) = 0

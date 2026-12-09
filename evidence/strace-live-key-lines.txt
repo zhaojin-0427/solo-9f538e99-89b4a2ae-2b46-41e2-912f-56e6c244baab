@@ -1,0 +1,44 @@
+# 实时服务 strace 关键摘录
+# 方式: strace -f -tt -e trace=openat,... -s 160 -o evidence/strace-live-server.log
+#       python3 -m calib.serve  (127.0.0.1:8081, CALIB_DATA_DIR=/workspace/data-live-strace)
+# 同一套 Flask 路由；配套演练 evidence/live-run/drill-result.json = 44/44 通过
+
+## A. HTTP POST /api/corrections 在 legacy 模式下（Werkzeug 工作线程）：
+##    openat 带 O_APPEND -> fd 6；write 4096 字节块（块头可见 block_id LE 与 TAG）；fstat 表长 +4096
+629   23:57:23.800677 newfstatat(AT_FDCWD, "/workspace/data-live-strace", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+629   23:57:23.800832 newfstatat(AT_FDCWD, "/workspace/data-live-strace/table.bin", {st_mode=S_IFREG|0644, st_size=67108864, ...}, 0) = 0
+629   23:57:23.800913 newfstatat(AT_FDCWD, "/workspace/data-live-strace/table.bin", {st_mode=S_IFREG|0644, st_size=67108864, ...}, 0) = 0
+629   23:57:23.800983 openat(AT_FDCWD, "/workspace/data-live-strace/table.bin", O_WRONLY|O_CREAT|O_APPEND|O_CLOEXEC, 0644) = 6
+629   23:57:23.801057 write(6, "CALBLK01\350\3\0\0\1\0\0\0\1\0\0\0\0\0\0\0BAD-A\0\0\0\0\0\0\0\0\0\0\0\243\311(\251\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\303)\22ZG\30\317\261\334\372\243~\372ll\327\27\210\3065\243%\205\364'\
+629   23:57:23.801141 fsync(6)          = 0
+629   23:57:23.802105 newfstatat(AT_FDCWD, "/workspace/data-live-strace/table.bin", {st_mode=S_IFREG|0644, st_size=67112960, ...}, 0) = 0
+630   23:57:23.808078 openat(AT_FDCWD, "/workspace/data-live-strace/table.bin", O_WRONLY|O_CREAT|O_APPEND|O_CLOEXEC, 0644) = 6
+630   23:57:23.808124 write(6, "CALBLK01\350\3\0\0\1\0\0\0\2\0\0\0\0\0\0\0BAD-B\0\0\0\0\0\0\0\0\0\0\0c\362%>\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\254\307\343\323\232\327\3456\263\322\1s\4\334`\317\370\3334\2615\333D\5@g\20
+630   23:57:23.808179 fsync(6)          = 0
+630   23:57:23.809035 newfstatat(AT_FDCWD, "/workspace/data-live-strace/table.bin", {st_mode=S_IFREG|0644, st_size=67117056, ...}, 0) = 0
+632   23:57:23.816143 openat(AT_FDCWD, "/workspace/data-live-strace/table.bin", O_WRONLY|O_CREAT|O_APPEND|O_CLOEXEC, 0644) = 6
+632   23:57:23.816211 write(6, "CALBLK01\320\7\0\0\1\0\0\0\3\0\0\0\0\0\0\0BAD-C\0\0\0\0\0\0\0\0\0\0\0002\242\370+\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0y\2338\3440]:\357g%\251[\273+ p-\363\32\216E\233\260,\342\311\362m\341\2
+632   23:57:23.816301 fsync(6)          = 0
+632   23:57:23.817300 newfstatat(AT_FDCWD, "/workspace/data-live-strace/table.bin", {st_mode=S_IFREG|0644, st_size=67121152, ...}, 0) = 0
+806   23:57:28.069170 newfstatat(AT_FDCWD, "/workspace/data-live-strace", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+806   23:57:28.069255 newfstatat(AT_FDCWD, "/workspace/data-live-strace/table.bin", {st_mode=S_IFREG|0644, st_size=67121152, ...}, 0) = 0
+806   23:57:28.069307 newfstatat(AT_FDCWD, "/workspace/data-live-strace/table.bin", {st_mode=S_IFREG|0644, st_size=67121152, ...}, 0) = 0
+806   23:57:28.069358 openat(AT_FDCWD, "/workspace/data-live-strace/table.bin", O_WRONLY|O_CREAT|O_APPEND|O_CLOEXEC, 0644) = 6
+806   23:57:28.069407 write(6, "CALBLK01\240\17\0\0\1\0\0\0\5\0\0\0\0\0\0\0RB-BAD\0\0\0\0\0\0\0\0\0\0\355\35\310\226\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\216\220I\330\245\231\217A\21517\33\232%\323\343\242\323\265\rf\367\3
+806   23:57:28.069472 fsync(6)          = 0
+806   23:57:28.070387 newfstatat(AT_FDCWD, "/workspace/data-live-strace/table.bin", {st_mode=S_IFREG|0644, st_size=67125248, ...}, 0) = 0
+
+## B. 修复模式恢复：从尾部读到的同一载荷写入 overlay 不可变块（.tmp + O_TRUNC，随后 os.replace 改名）
+657   23:57:24.496940 openat(AT_FDCWD, "/workspace/data-live-strace/overlay/blocks/000001-b1000.bin.tmp", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0666) = 9
+657   23:57:24.497023 newfstatat(9, "", {st_mode=S_IFREG|0644, st_size=0, ...}, AT_EMPTY_PATH) = 0
+657   23:57:24.497089 lseek(9, 0, SEEK_CUR) = 0
+657   23:57:24.497125 write(9, "CALBLK01\350\3\0\0\1\0\0\0\1\0\0\0\0\0\0\0BAD-A\0\0\0\0\0\0\0\0\0\0\0\243\311(\251\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\303)\22ZG\30\317\261\334\372\243~\372ll\327\27\210\3065\243%\205\364'\
+657   23:57:24.497185 fsync(9)          = 0
+
+## C. 下载线程按块 O_RDONLY 读取 overlay 覆盖块，与原表前缀拼装 64MiB 补正表
+659   23:57:24.556354 openat(AT_FDCWD, "/workspace/data-live-strace/overlay/blocks/000002-b1000.bin", O_RDONLY|O_CLOEXEC) = 9
+659   23:57:24.594311 openat(AT_FDCWD, "/workspace/data-live-strace/overlay/blocks/000003-b2000.bin", O_RDONLY|O_CLOEXEC) = 9
+667   23:57:25.679894 openat(AT_FDCWD, "/workspace/data-live-strace/overlay/blocks/000002-b1000.bin", O_RDONLY|O_CLOEXEC) = 10
+671   23:57:25.874816 openat(AT_FDCWD, "/workspace/data-live-strace/overlay/blocks/000002-b1000.bin", O_RDONLY|O_CLOEXEC) = 7
+671   23:57:25.909038 openat(AT_FDCWD, "/workspace/data-live-strace/overlay/blocks/000003-b2000.bin", O_RDONLY|O_CLOEXEC) = 7
+671   23:57:25.950543 openat(AT_FDCWD, "/workspace/data-live-strace/overlay/blocks/000004-b3000.bin", O_RDONLY|O_CLOEXEC) = 7

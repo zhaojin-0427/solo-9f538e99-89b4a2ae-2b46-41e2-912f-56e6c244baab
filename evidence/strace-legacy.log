@@ -1,0 +1,730 @@
+369   23:49:19.120911 openat(AT_FDCWD, "/workspace/.toolchain/unwind-root/usr/lib/x86_64-linux-gnu/glibc-hwcaps/x86-64-v3/libm.so.6", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+369   23:49:19.121618 newfstatat(AT_FDCWD, "/workspace/.toolchain/unwind-root/usr/lib/x86_64-linux-gnu/glibc-hwcaps/x86-64-v3", 0x7ffcbce418c0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.121666 openat(AT_FDCWD, "/workspace/.toolchain/unwind-root/usr/lib/x86_64-linux-gnu/glibc-hwcaps/x86-64-v2/libm.so.6", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+369   23:49:19.121699 newfstatat(AT_FDCWD, "/workspace/.toolchain/unwind-root/usr/lib/x86_64-linux-gnu/glibc-hwcaps/x86-64-v2", 0x7ffcbce418c0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.121730 openat(AT_FDCWD, "/workspace/.toolchain/unwind-root/usr/lib/x86_64-linux-gnu/tls/x86_64/x86_64/libm.so.6", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+369   23:49:19.121782 newfstatat(AT_FDCWD, "/workspace/.toolchain/unwind-root/usr/lib/x86_64-linux-gnu/tls/x86_64/x86_64", 0x7ffcbce418c0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.121813 openat(AT_FDCWD, "/workspace/.toolchain/unwind-root/usr/lib/x86_64-linux-gnu/tls/x86_64/libm.so.6", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+369   23:49:19.121845 newfstatat(AT_FDCWD, "/workspace/.toolchain/unwind-root/usr/lib/x86_64-linux-gnu/tls/x86_64", 0x7ffcbce418c0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.121876 openat(AT_FDCWD, "/workspace/.toolchain/unwind-root/usr/lib/x86_64-linux-gnu/tls/x86_64/libm.so.6", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+369   23:49:19.121907 newfstatat(AT_FDCWD, "/workspace/.toolchain/unwind-root/usr/lib/x86_64-linux-gnu/tls/x86_64", 0x7ffcbce418c0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.121937 openat(AT_FDCWD, "/workspace/.toolchain/unwind-root/usr/lib/x86_64-linux-gnu/tls/libm.so.6", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+369   23:49:19.121968 newfstatat(AT_FDCWD, "/workspace/.toolchain/unwind-root/usr/lib/x86_64-linux-gnu/tls", 0x7ffcbce418c0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.121999 openat(AT_FDCWD, "/workspace/.toolchain/unwind-root/usr/lib/x86_64-linux-gnu/x86_64/x86_64/libm.so.6", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+369   23:49:19.122030 newfstatat(AT_FDCWD, "/workspace/.toolchain/unwind-root/usr/lib/x86_64-linux-gnu/x86_64/x86_64", 0x7ffcbce418c0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.122061 openat(AT_FDCWD, "/workspace/.toolchain/unwind-root/usr/lib/x86_64-linux-gnu/x86_64/libm.so.6", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+369   23:49:19.122091 newfstatat(AT_FDCWD, "/workspace/.toolchain/unwind-root/usr/lib/x86_64-linux-gnu/x86_64", 0x7ffcbce418c0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.122122 openat(AT_FDCWD, "/workspace/.toolchain/unwind-root/usr/lib/x86_64-linux-gnu/x86_64/libm.so.6", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+369   23:49:19.122153 newfstatat(AT_FDCWD, "/workspace/.toolchain/unwind-root/usr/lib/x86_64-linux-gnu/x86_64", 0x7ffcbce418c0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.122184 openat(AT_FDCWD, "/workspace/.toolchain/unwind-root/usr/lib/x86_64-linux-gnu/libm.so.6", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+369   23:49:19.122361 newfstatat(AT_FDCWD, "/workspace/.toolchain/unwind-root/usr/lib/x86_64-linux-gnu", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.122398 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.122437 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=23487, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.122516 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libm.so.6", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.122575 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=911904, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.122731 openat(AT_FDCWD, "/workspace/.toolchain/unwind-root/usr/lib/x86_64-linux-gnu/libz.so.1", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+369   23:49:19.122783 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libz.so.1", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.122842 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=121280, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.122999 openat(AT_FDCWD, "/workspace/.toolchain/unwind-root/usr/lib/x86_64-linux-gnu/libexpat.so.1", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+369   23:49:19.123045 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libexpat.so.1", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.123112 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=186472, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.123281 openat(AT_FDCWD, "/workspace/.toolchain/unwind-root/usr/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+369   23:49:19.123321 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.123438 pread64(3, "\6\0\0\0\4\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0\20\3\0\0\0\0\0\0\20\3\0\0\0\0\0\0\10\0\0\0\0\0\0\0\3\0\0\0\4\0\0\0\20\33\32\0\0\0\0\0\20\33\32\0\0\0\0\0\20\33\32\0\0\0\0\0\34\0\0\0\0\0\0\0\34\0\0\0\0\0\0\0\20\0\0\0\0\0\0\0\1\0\0\0\4\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\210S\2\0\0\0\0\0\210S\2\0\0\0\0\0\0\20\0\0\0\0\0\0\1\0\0\0\5\0\0\0\0`\2\0\0\0\0\0\0`\2\0\0\0\0\0"..., 784, 64) = 784
+369   23:49:19.123487 newfstatat(3, "", {st_mode=S_IFREG|0755, st_size=1926232, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.123532 pread64(3, "\6\0\0\0\4\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0\20\3\0\0\0\0\0\0\20\3\0\0\0\0\0\0\10\0\0\0\0\0\0\0\3\0\0\0\4\0\0\0\20\33\32\0\0\0\0\0\20\33\32\0\0\0\0\0\20\33\32\0\0\0\0\0\34\0\0\0\0\0\0\0\34\0\0\0\0\0\0\0\20\0\0\0\0\0\0\0\1\0\0\0\4\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\210S\2\0\0\0\0\0\210S\2\0\0\0\0\0\0\20\0\0\0\0\0\0\1\0\0\0\5\0\0\0\0`\2\0\0\0\0\0\0`\2\0\0\0\0\0"..., 784, 64) = 784
+369   23:49:19.124440 openat(AT_FDCWD, "/usr/lib/locale/locale-archive", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+369   23:49:19.124494 openat(AT_FDCWD, "/usr/share/locale/locale.alias", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+369   23:49:19.124535 openat(AT_FDCWD, "/usr/lib/locale/C.UTF-8/LC_CTYPE", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+369   23:49:19.124570 openat(AT_FDCWD, "/usr/lib/locale/C.utf8/LC_CTYPE", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.124612 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=353616, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.124719 openat(AT_FDCWD, "/usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache", O_RDONLY) = 3
+369   23:49:19.124776 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=27028, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.128101 newfstatat(AT_FDCWD, "/usr/local/sbin/python3", 0x7ffcbce41ef0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.128222 newfstatat(AT_FDCWD, "/usr/local/bin/python3", 0x7ffcbce41ef0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.128329 newfstatat(AT_FDCWD, "/usr/sbin/python3", 0x7ffcbce41ef0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.128428 newfstatat(AT_FDCWD, "/usr/bin/python3", {st_mode=S_IFREG|0755, st_size=6809944, ...}, 0) = 0
+369   23:49:19.128523 openat(AT_FDCWD, "/usr/pyvenv.cfg", O_RDONLY) = -1 ENOENT (No such file or directory)
+369   23:49:19.128614 openat(AT_FDCWD, "/usr/bin/pyvenv.cfg", O_RDONLY) = -1 ENOENT (No such file or directory)
+369   23:49:19.128817 openat(AT_FDCWD, "/usr/bin/python3._pth", O_RDONLY) = -1 ENOENT (No such file or directory)
+369   23:49:19.128897 openat(AT_FDCWD, "/usr/bin/python3.11._pth", O_RDONLY) = -1 ENOENT (No such file or directory)
+369   23:49:19.128969 openat(AT_FDCWD, "/usr/bin/pybuilddir.txt", O_RDONLY) = -1 ENOENT (No such file or directory)
+369   23:49:19.129039 newfstatat(AT_FDCWD, "/usr/bin/Modules/Setup.local", 0x7ffcbce41ef0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.129106 newfstatat(AT_FDCWD, "/usr/bin/lib/python311.zip", 0x7ffcbce41cd0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.129169 newfstatat(AT_FDCWD, "/usr/lib/python311.zip", 0x7ffcbce41cd0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.129242 newfstatat(AT_FDCWD, "/usr/bin/lib/python3.11/os.py", 0x7ffcbce41b20, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.129299 newfstatat(AT_FDCWD, "/usr/bin/lib/python3.11/os.pyc", 0x7ffcbce41b20, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.129355 newfstatat(AT_FDCWD, "/usr/lib/python3.11/os.py", {st_mode=S_IFREG|0644, st_size=39504, ...}, 0) = 0
+369   23:49:19.129430 newfstatat(AT_FDCWD, "/usr/bin/lib/python3.11/lib-dynload", 0x7ffcbce41cd0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.129486 newfstatat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.129553 newfstatat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.130488 openat(AT_FDCWD, "/etc/localtime", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.130569 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=114, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.130622 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=114, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.130692 lseek(3, -60, SEEK_CUR) = 54
+369   23:49:19.130967 newfstatat(AT_FDCWD, "/usr/lib/python311.zip", 0x7ffcbce41750, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.131025 newfstatat(AT_FDCWD, "/usr/lib", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.131083 newfstatat(AT_FDCWD, "/usr/lib/python311.zip", 0x7ffcbce41a20, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.131130 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.131182 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.131232 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.131282 openat(AT_FDCWD, "/usr/lib/python3.11", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3
+369   23:49:19.131326 newfstatat(3, "", {st_mode=S_IFDIR|0755, st_size=4096, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.131672 newfstatat(AT_FDCWD, "/usr/lib/python3.11/encodings/__init__.cpython-311-x86_64-linux-gnu.so", 0x7ffcbce41a20, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.131730 newfstatat(AT_FDCWD, "/usr/lib/python3.11/encodings/__init__.abi3.so", 0x7ffcbce41a70, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.131840 newfstatat(AT_FDCWD, "/usr/lib/python3.11/encodings/__init__.so", 0x7ffcbce41a70, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.131885 newfstatat(AT_FDCWD, "/usr/lib/python3.11/encodings/__init__.py", {st_mode=S_IFREG|0644, st_size=5884, ...}, 0) = 0
+369   23:49:19.131977 newfstatat(AT_FDCWD, "/usr/lib/python3.11/encodings/__init__.py", {st_mode=S_IFREG|0644, st_size=5884, ...}, 0) = 0
+369   23:49:19.132030 openat(AT_FDCWD, "/usr/lib/python3.11/encodings/__pycache__/__init__.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.132099 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=6457, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.132174 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.132210 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.132236 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=6457, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.132838 newfstatat(AT_FDCWD, "/usr/lib/python3.11/encodings", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.132924 newfstatat(AT_FDCWD, "/usr/lib/python3.11/encodings", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.132984 newfstatat(AT_FDCWD, "/usr/lib/python3.11/encodings", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.133035 openat(AT_FDCWD, "/usr/lib/python3.11/encodings", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3
+369   23:49:19.133079 newfstatat(3, "", {st_mode=S_IFDIR|0755, st_size=4096, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.133306 newfstatat(AT_FDCWD, "/usr/lib/python3.11/encodings/aliases.py", {st_mode=S_IFREG|0644, st_size=15677, ...}, 0) = 0
+369   23:49:19.133392 newfstatat(AT_FDCWD, "/usr/lib/python3.11/encodings/aliases.py", {st_mode=S_IFREG|0644, st_size=15677, ...}, 0) = 0
+369   23:49:19.133461 openat(AT_FDCWD, "/usr/lib/python3.11/encodings/__pycache__/aliases.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.133508 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=12647, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.133574 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.133611 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.133645 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=12647, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.133980 newfstatat(AT_FDCWD, "/usr/lib/python3.11/encodings", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.134092 newfstatat(AT_FDCWD, "/usr/lib/python3.11/encodings/utf_8.py", {st_mode=S_IFREG|0644, st_size=1005, ...}, 0) = 0
+369   23:49:19.134180 newfstatat(AT_FDCWD, "/usr/lib/python3.11/encodings/utf_8.py", {st_mode=S_IFREG|0644, st_size=1005, ...}, 0) = 0
+369   23:49:19.134231 openat(AT_FDCWD, "/usr/lib/python3.11/encodings/__pycache__/utf_8.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.134274 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=2316, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.134330 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.134361 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.134387 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=2316, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.135704 newfstatat(0, "", {st_mode=S_IFCHR|0666, st_rdev=makedev(0x1, 0x3), ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.136034 newfstatat(0, "", {st_mode=S_IFCHR|0666, st_rdev=makedev(0x1, 0x3), ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.136097 lseek(0, 0, SEEK_CUR) = 0
+369   23:49:19.136172 newfstatat(1, "", {st_mode=S_IFIFO|0600, st_size=0, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.136225 lseek(1, 0, SEEK_CUR) = -1 ESPIPE (Illegal seek)
+369   23:49:19.136300 newfstatat(2, "", {st_mode=S_IFIFO|0600, st_size=0, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.136353 lseek(2, 0, SEEK_CUR) = -1 ESPIPE (Illegal seek)
+369   23:49:19.137533 newfstatat(AT_FDCWD, "/usr/bin/pyvenv.cfg", 0x7ffcbce41850, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.137591 newfstatat(AT_FDCWD, "/usr/pyvenv.cfg", 0x7ffcbce41850, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.137719 newfstatat(AT_FDCWD, "/home/node/.local/lib/python3.11/site-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.137783 openat(AT_FDCWD, "/home/node/.local/lib/python3.11/site-packages", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3
+369   23:49:19.137824 newfstatat(3, "", {st_mode=S_IFDIR|0755, st_size=4096, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.137958 openat(AT_FDCWD, "/home/node/.local/lib/python3.11/site-packages/distutils-precedence.pth", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.137999 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=151, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.138054 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.138247 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.138301 newfstatat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.138344 newfstatat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.138387 newfstatat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.138425 openat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 4
+369   23:49:19.138461 newfstatat(4, "", {st_mode=S_IFDIR|0755, st_size=4096, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.138665 newfstatat(AT_FDCWD, "/home/node/.local/lib/python3.11/site-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.138710 newfstatat(AT_FDCWD, "/home/node/.local/lib/python3.11/site-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.138761 newfstatat(AT_FDCWD, "/home/node/.local/lib/python3.11/site-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.138801 openat(AT_FDCWD, "/home/node/.local/lib/python3.11/site-packages", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 4
+369   23:49:19.138848 newfstatat(4, "", {st_mode=S_IFDIR|0755, st_size=4096, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.138965 newfstatat(AT_FDCWD, "/home/node/.local/lib/python3.11/site-packages/_distutils_hack/__init__.cpython-311-x86_64-linux-gnu.so", 0x7ffcbce410b0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.139008 newfstatat(AT_FDCWD, "/home/node/.local/lib/python3.11/site-packages/_distutils_hack/__init__.abi3.so", 0x7ffcbce410b0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.139044 newfstatat(AT_FDCWD, "/home/node/.local/lib/python3.11/site-packages/_distutils_hack/__init__.so", 0x7ffcbce410b0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.139079 newfstatat(AT_FDCWD, "/home/node/.local/lib/python3.11/site-packages/_distutils_hack/__init__.py", {st_mode=S_IFREG|0644, st_size=6800, ...}, 0) = 0
+369   23:49:19.139159 newfstatat(AT_FDCWD, "/home/node/.local/lib/python3.11/site-packages/_distutils_hack/__init__.py", {st_mode=S_IFREG|0644, st_size=6800, ...}, 0) = 0
+369   23:49:19.139203 openat(AT_FDCWD, "/home/node/.local/lib/python3.11/site-packages/_distutils_hack/__pycache__/__init__.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 4
+369   23:49:19.139243 newfstatat(4, "", {st_mode=S_IFREG|0644, st_size=11945, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.139296 lseek(4, 0, SEEK_CUR) = 0
+369   23:49:19.139326 lseek(4, 0, SEEK_CUR) = 0
+369   23:49:19.139353 newfstatat(4, "", {st_mode=S_IFREG|0644, st_size=11945, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.139629 newfstatat(AT_FDCWD, "/usr/local/lib/python3.11/dist-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.139679 openat(AT_FDCWD, "/usr/local/lib/python3.11/dist-packages", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3
+369   23:49:19.139715 newfstatat(3, "", {st_mode=S_IFDIR|0755, st_size=4096, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.139834 newfstatat(AT_FDCWD, "/usr/lib/python3/dist-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.139880 openat(AT_FDCWD, "/usr/lib/python3/dist-packages", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3
+369   23:49:19.139915 newfstatat(3, "", {st_mode=S_IFDIR|0755, st_size=4096, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.140010 newfstatat(AT_FDCWD, "/usr/lib/python3.11/dist-packages", 0x7ffcbce41850, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.140100 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.140211 newfstatat(AT_FDCWD, "/usr/lib/python3.11/sitecustomize.py", {st_mode=S_IFREG|0644, st_size=155, ...}, 0) = 0
+369   23:49:19.140286 newfstatat(AT_FDCWD, "/usr/lib/python3.11/sitecustomize.py", {st_mode=S_IFREG|0644, st_size=155, ...}, 0) = 0
+369   23:49:19.140331 openat(AT_FDCWD, "/usr/lib/python3.11/__pycache__/sitecustomize.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.140370 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=334, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.140426 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.140456 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.140483 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=334, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.140602 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.140648 newfstatat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.140695 newfstatat(AT_FDCWD, "/home/node/.local/lib/python3.11/site-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.140756 newfstatat(AT_FDCWD, "/usr/local/lib/python3.11/dist-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.140808 newfstatat(AT_FDCWD, "/usr/local/lib/python3.11/dist-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.140852 newfstatat(AT_FDCWD, "/usr/local/lib/python3.11/dist-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.140890 openat(AT_FDCWD, "/usr/local/lib/python3.11/dist-packages", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3
+369   23:49:19.140934 newfstatat(3, "", {st_mode=S_IFDIR|0755, st_size=4096, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.141036 newfstatat(AT_FDCWD, "/usr/lib/python3/dist-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.141078 newfstatat(AT_FDCWD, "/usr/lib/python3/dist-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.141120 newfstatat(AT_FDCWD, "/usr/lib/python3/dist-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.141157 openat(AT_FDCWD, "/usr/lib/python3/dist-packages", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3
+369   23:49:19.141191 newfstatat(3, "", {st_mode=S_IFDIR|0755, st_size=4096, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.141321 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.141366 newfstatat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.141407 newfstatat(AT_FDCWD, "/home/node/.local/lib/python3.11/site-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.141452 newfstatat(AT_FDCWD, "/usr/local/lib/python3.11/dist-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.141494 newfstatat(AT_FDCWD, "/usr/lib/python3/dist-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.141554 newfstatat(AT_FDCWD, "/workspace/tools/legacy_writer_cli.py", {st_mode=S_IFREG|0644, st_size=1378, ...}, 0) = 0
+369   23:49:19.141597 openat(AT_FDCWD, "/workspace/tools/legacy_writer_cli.py", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.141631 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=1378, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.141683 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.141713 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.141752 lseek(3, -22, SEEK_END) = 1356
+369   23:49:19.141784 lseek(3, 0, SEEK_CUR) = 1356
+369   23:49:19.141910 lseek(3, 0, SEEK_END) = 1378
+369   23:49:19.141945 lseek(3, 0, SEEK_CUR) = 1378
+369   23:49:19.141979 lseek(3, 0, SEEK_SET) = 0
+369   23:49:19.142010 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.142043 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=1378, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.142149 lseek(3, 0, SEEK_SET) = 0
+369   23:49:19.142259 newfstatat(AT_FDCWD, "/workspace/tools/legacy_writer_cli.py", {st_mode=S_IFREG|0644, st_size=1378, ...}, 0) = 0
+369   23:49:19.142422 openat(AT_FDCWD, "/workspace/tools/legacy_writer_cli.py", O_RDONLY) = 3
+369   23:49:19.142479 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=1378, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.142537 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.142567 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=1378, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.142621 lseek(3, 0, SEEK_SET) = 0
+369   23:49:19.143088 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.143151 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.143204 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.143246 openat(AT_FDCWD, "/workspace/tools", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3
+369   23:49:19.143281 newfstatat(3, "", {st_mode=S_IFDIR|0755, st_size=4096, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.143396 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.143441 newfstatat(AT_FDCWD, "/usr/lib/python3.11/__future__.py", {st_mode=S_IFREG|0644, st_size=5218, ...}, 0) = 0
+369   23:49:19.143513 newfstatat(AT_FDCWD, "/usr/lib/python3.11/__future__.py", {st_mode=S_IFREG|0644, st_size=5218, ...}, 0) = 0
+369   23:49:19.143558 openat(AT_FDCWD, "/usr/lib/python3.11/__pycache__/__future__.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.143598 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=4911, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.143652 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.143684 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.143712 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=4911, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.143910 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.143958 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.144000 newfstatat(AT_FDCWD, "/usr/lib/python3.11/argparse.py", {st_mode=S_IFREG|0644, st_size=99612, ...}, 0) = 0
+369   23:49:19.144059 newfstatat(AT_FDCWD, "/usr/lib/python3.11/argparse.py", {st_mode=S_IFREG|0644, st_size=99612, ...}, 0) = 0
+369   23:49:19.144100 openat(AT_FDCWD, "/usr/lib/python3.11/__pycache__/argparse.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.144138 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=113662, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.144190 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.144221 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.144247 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=113662, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.144840 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.144903 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.144951 newfstatat(AT_FDCWD, "/usr/lib/python3.11/re/__init__.cpython-311-x86_64-linux-gnu.so", 0x7ffcbce41760, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.145002 newfstatat(AT_FDCWD, "/usr/lib/python3.11/re/__init__.abi3.so", 0x7ffcbce41760, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.145044 newfstatat(AT_FDCWD, "/usr/lib/python3.11/re/__init__.so", 0x7ffcbce41760, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.145086 newfstatat(AT_FDCWD, "/usr/lib/python3.11/re/__init__.py", {st_mode=S_IFREG|0644, st_size=15889, ...}, 0) = 0
+369   23:49:19.145181 newfstatat(AT_FDCWD, "/usr/lib/python3.11/re/__init__.py", {st_mode=S_IFREG|0644, st_size=15889, ...}, 0) = 0
+369   23:49:19.145230 openat(AT_FDCWD, "/usr/lib/python3.11/re/__pycache__/__init__.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.145274 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=19314, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.145330 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.145362 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.145389 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=19314, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.145590 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.145637 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.145679 newfstatat(AT_FDCWD, "/usr/lib/python3.11/enum.py", {st_mode=S_IFREG|0644, st_size=78649, ...}, 0) = 0
+369   23:49:19.145759 newfstatat(AT_FDCWD, "/usr/lib/python3.11/enum.py", {st_mode=S_IFREG|0644, st_size=78649, ...}, 0) = 0
+369   23:49:19.145809 openat(AT_FDCWD, "/usr/lib/python3.11/__pycache__/enum.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.145848 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=86448, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.145902 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.145931 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.145958 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=86448, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.146490 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.146542 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.146584 newfstatat(AT_FDCWD, "/usr/lib/python3.11/types.py", {st_mode=S_IFREG|0644, st_size=10067, ...}, 0) = 0
+369   23:49:19.146643 newfstatat(AT_FDCWD, "/usr/lib/python3.11/types.py", {st_mode=S_IFREG|0644, st_size=10067, ...}, 0) = 0
+369   23:49:19.146686 openat(AT_FDCWD, "/usr/lib/python3.11/__pycache__/types.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.146726 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=14819, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.146795 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.146826 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.146853 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=14819, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.147100 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.147149 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.147189 newfstatat(AT_FDCWD, "/usr/lib/python3.11/operator.py", {st_mode=S_IFREG|0644, st_size=10965, ...}, 0) = 0
+369   23:49:19.147250 newfstatat(AT_FDCWD, "/usr/lib/python3.11/operator.py", {st_mode=S_IFREG|0644, st_size=10965, ...}, 0) = 0
+369   23:49:19.147292 openat(AT_FDCWD, "/usr/lib/python3.11/__pycache__/operator.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.147329 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=18759, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.147383 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.147412 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.147439 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=18759, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.147760 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.147814 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.147857 newfstatat(AT_FDCWD, "/usr/lib/python3.11/functools.py", {st_mode=S_IFREG|0644, st_size=38413, ...}, 0) = 0
+369   23:49:19.147916 newfstatat(AT_FDCWD, "/usr/lib/python3.11/functools.py", {st_mode=S_IFREG|0644, st_size=38413, ...}, 0) = 0
+369   23:49:19.147957 openat(AT_FDCWD, "/usr/lib/python3.11/__pycache__/functools.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.147994 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=46633, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.148046 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.148076 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.148102 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=46633, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.148415 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.148463 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.148502 newfstatat(AT_FDCWD, "/usr/lib/python3.11/collections/__init__.cpython-311-x86_64-linux-gnu.so", 0x7ffcbce40440, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.148547 newfstatat(AT_FDCWD, "/usr/lib/python3.11/collections/__init__.abi3.so", 0x7ffcbce40440, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.148581 newfstatat(AT_FDCWD, "/usr/lib/python3.11/collections/__init__.so", 0x7ffcbce40440, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.148615 newfstatat(AT_FDCWD, "/usr/lib/python3.11/collections/__init__.py", {st_mode=S_IFREG|0644, st_size=51929, ...}, 0) = 0
+369   23:49:19.148672 newfstatat(AT_FDCWD, "/usr/lib/python3.11/collections/__init__.py", {st_mode=S_IFREG|0644, st_size=51929, ...}, 0) = 0
+369   23:49:19.148716 openat(AT_FDCWD, "/usr/lib/python3.11/collections/__pycache__/__init__.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.148769 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=78037, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.148826 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.148855 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.148881 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=78037, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.149325 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.149375 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.149416 newfstatat(AT_FDCWD, "/usr/lib/python3.11/keyword.py", {st_mode=S_IFREG|0644, st_size=1061, ...}, 0) = 0
+369   23:49:19.149474 newfstatat(AT_FDCWD, "/usr/lib/python3.11/keyword.py", {st_mode=S_IFREG|0644, st_size=1061, ...}, 0) = 0
+369   23:49:19.149515 openat(AT_FDCWD, "/usr/lib/python3.11/__pycache__/keyword.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.149553 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=1068, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.149606 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.149636 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.149672 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=1068, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.149822 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.149872 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.149913 newfstatat(AT_FDCWD, "/usr/lib/python3.11/reprlib.py", {st_mode=S_IFREG|0644, st_size=5437, ...}, 0) = 0
+369   23:49:19.149972 newfstatat(AT_FDCWD, "/usr/lib/python3.11/reprlib.py", {st_mode=S_IFREG|0644, st_size=5437, ...}, 0) = 0
+369   23:49:19.150012 openat(AT_FDCWD, "/usr/lib/python3.11/__pycache__/reprlib.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.150049 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=9678, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.150101 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.150129 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.150155 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=9678, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.152223 newfstatat(AT_FDCWD, "/usr/lib/python3.11/re", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.152314 newfstatat(AT_FDCWD, "/usr/lib/python3.11/re", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.152359 newfstatat(AT_FDCWD, "/usr/lib/python3.11/re", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.152400 openat(AT_FDCWD, "/usr/lib/python3.11/re", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3
+369   23:49:19.152438 newfstatat(3, "", {st_mode=S_IFDIR|0755, st_size=4096, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.152553 newfstatat(AT_FDCWD, "/usr/lib/python3.11/re/_compiler.py", {st_mode=S_IFREG|0644, st_size=26013, ...}, 0) = 0
+369   23:49:19.152621 newfstatat(AT_FDCWD, "/usr/lib/python3.11/re/_compiler.py", {st_mode=S_IFREG|0644, st_size=26013, ...}, 0) = 0
+369   23:49:19.152665 openat(AT_FDCWD, "/usr/lib/python3.11/re/__pycache__/_compiler.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.152705 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=31820, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.152782 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.152817 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.152843 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=31820, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.153149 newfstatat(AT_FDCWD, "/usr/lib/python3.11/re", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.153196 newfstatat(AT_FDCWD, "/usr/lib/python3.11/re/_parser.py", {st_mode=S_IFREG|0644, st_size=42113, ...}, 0) = 0
+369   23:49:19.153255 newfstatat(AT_FDCWD, "/usr/lib/python3.11/re/_parser.py", {st_mode=S_IFREG|0644, st_size=42113, ...}, 0) = 0
+369   23:49:19.153296 openat(AT_FDCWD, "/usr/lib/python3.11/re/__pycache__/_parser.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.153334 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=49872, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.153386 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.153416 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.153442 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=49872, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.153734 newfstatat(AT_FDCWD, "/usr/lib/python3.11/re", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.153790 newfstatat(AT_FDCWD, "/usr/lib/python3.11/re/_constants.py", {st_mode=S_IFREG|0644, st_size=5930, ...}, 0) = 0
+369   23:49:19.153850 newfstatat(AT_FDCWD, "/usr/lib/python3.11/re/_constants.py", {st_mode=S_IFREG|0644, st_size=5930, ...}, 0) = 0
+369   23:49:19.153890 openat(AT_FDCWD, "/usr/lib/python3.11/re/__pycache__/_constants.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.153928 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=5950, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.153981 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.154010 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.154036 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=5950, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.154359 newfstatat(AT_FDCWD, "/usr/lib/python3.11/re", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.154404 newfstatat(AT_FDCWD, "/usr/lib/python3.11/re/_casefix.py", {st_mode=S_IFREG|0644, st_size=5446, ...}, 0) = 0
+369   23:49:19.154472 newfstatat(AT_FDCWD, "/usr/lib/python3.11/re/_casefix.py", {st_mode=S_IFREG|0644, st_size=5446, ...}, 0) = 0
+369   23:49:19.154514 openat(AT_FDCWD, "/usr/lib/python3.11/re/__pycache__/_casefix.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.154552 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=1846, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.154604 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.154634 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.154660 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=1846, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.155124 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.155181 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.155224 newfstatat(AT_FDCWD, "/usr/lib/python3.11/copyreg.py", {st_mode=S_IFREG|0644, st_size=7677, ...}, 0) = 0
+369   23:49:19.155282 newfstatat(AT_FDCWD, "/usr/lib/python3.11/copyreg.py", {st_mode=S_IFREG|0644, st_size=7677, ...}, 0) = 0
+369   23:49:19.155323 openat(AT_FDCWD, "/usr/lib/python3.11/__pycache__/copyreg.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.155362 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=8178, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.155416 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.155446 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.155472 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=8178, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.155641 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.155687 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.155731 newfstatat(AT_FDCWD, "/usr/lib/python3.11/warnings.py", {st_mode=S_IFREG|0644, st_size=21025, ...}, 0) = 0
+369   23:49:19.155810 newfstatat(AT_FDCWD, "/usr/lib/python3.11/warnings.py", {st_mode=S_IFREG|0644, st_size=21025, ...}, 0) = 0
+369   23:49:19.155851 openat(AT_FDCWD, "/usr/lib/python3.11/__pycache__/warnings.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.155888 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=25032, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.155941 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.155970 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.155996 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=25032, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.156266 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.156313 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.156352 newfstatat(AT_FDCWD, "/usr/lib/python3.11/gettext.py", {st_mode=S_IFREG|0644, st_size=21302, ...}, 0) = 0
+369   23:49:19.156409 newfstatat(AT_FDCWD, "/usr/lib/python3.11/gettext.py", {st_mode=S_IFREG|0644, st_size=21302, ...}, 0) = 0
+369   23:49:19.156449 openat(AT_FDCWD, "/usr/lib/python3.11/__pycache__/gettext.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.156486 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=23808, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.156538 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.156567 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.156593 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=23808, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.157673 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.157733 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.157779 newfstatat(AT_FDCWD, "/usr/lib/python3.11/json/__init__.cpython-311-x86_64-linux-gnu.so", 0x7ffcbce41dc0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.157825 newfstatat(AT_FDCWD, "/usr/lib/python3.11/json/__init__.abi3.so", 0x7ffcbce41dc0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.157860 newfstatat(AT_FDCWD, "/usr/lib/python3.11/json/__init__.so", 0x7ffcbce41dc0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.157894 newfstatat(AT_FDCWD, "/usr/lib/python3.11/json/__init__.py", {st_mode=S_IFREG|0644, st_size=14020, ...}, 0) = 0
+369   23:49:19.157966 newfstatat(AT_FDCWD, "/usr/lib/python3.11/json/__init__.py", {st_mode=S_IFREG|0644, st_size=14020, ...}, 0) = 0
+369   23:49:19.158009 openat(AT_FDCWD, "/usr/lib/python3.11/json/__pycache__/__init__.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.158049 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=14220, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.158107 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.158137 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.158164 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=14220, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.158324 newfstatat(AT_FDCWD, "/usr/lib/python3.11/json", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.158368 newfstatat(AT_FDCWD, "/usr/lib/python3.11/json", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.158414 newfstatat(AT_FDCWD, "/usr/lib/python3.11/json", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.158451 openat(AT_FDCWD, "/usr/lib/python3.11/json", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3
+369   23:49:19.158487 newfstatat(3, "", {st_mode=S_IFDIR|0755, st_size=4096, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.158595 newfstatat(AT_FDCWD, "/usr/lib/python3.11/json/decoder.py", {st_mode=S_IFREG|0644, st_size=12473, ...}, 0) = 0
+369   23:49:19.158654 newfstatat(AT_FDCWD, "/usr/lib/python3.11/json/decoder.py", {st_mode=S_IFREG|0644, st_size=12473, ...}, 0) = 0
+369   23:49:19.158698 openat(AT_FDCWD, "/usr/lib/python3.11/json/__pycache__/decoder.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.158735 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=15187, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.158807 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.158839 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.158869 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=15187, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.159052 newfstatat(AT_FDCWD, "/usr/lib/python3.11/json", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.159099 newfstatat(AT_FDCWD, "/usr/lib/python3.11/json/scanner.py", {st_mode=S_IFREG|0644, st_size=2425, ...}, 0) = 0
+369   23:49:19.159157 newfstatat(AT_FDCWD, "/usr/lib/python3.11/json/scanner.py", {st_mode=S_IFREG|0644, st_size=2425, ...}, 0) = 0
+369   23:49:19.159197 openat(AT_FDCWD, "/usr/lib/python3.11/json/__pycache__/scanner.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.159234 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=3647, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.159287 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.159316 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.159342 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=3647, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.159471 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.159516 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.159557 newfstatat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.159595 newfstatat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload/_json.cpython-311-x86_64-linux-gnu.so", {st_mode=S_IFREG|0644, st_size=48968, ...}, 0) = 0
+369   23:49:19.159653 openat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload/_json.cpython-311-x86_64-linux-gnu.so", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.159708 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=48968, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.160362 newfstatat(AT_FDCWD, "/usr/lib/python3.11/json", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.160417 newfstatat(AT_FDCWD, "/usr/lib/python3.11/json/encoder.py", {st_mode=S_IFREG|0644, st_size=16080, ...}, 0) = 0
+369   23:49:19.160477 newfstatat(AT_FDCWD, "/usr/lib/python3.11/json/encoder.py", {st_mode=S_IFREG|0644, st_size=16080, ...}, 0) = 0
+369   23:49:19.160519 openat(AT_FDCWD, "/usr/lib/python3.11/json/__pycache__/encoder.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.160558 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=16809, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.160620 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.160650 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.160677 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=16809, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.161115 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.161169 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.161210 newfstatat(AT_FDCWD, "/usr/lib/python3.11/pathlib.py", {st_mode=S_IFREG|0644, st_size=48577, ...}, 0) = 0
+369   23:49:19.161268 newfstatat(AT_FDCWD, "/usr/lib/python3.11/pathlib.py", {st_mode=S_IFREG|0644, st_size=48577, ...}, 0) = 0
+369   23:49:19.161308 openat(AT_FDCWD, "/usr/lib/python3.11/__pycache__/pathlib.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.161347 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=67771, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.161400 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.161429 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.161455 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=67771, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.162077 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.162173 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.162217 newfstatat(AT_FDCWD, "/usr/lib/python3.11/fnmatch.py", {st_mode=S_IFREG|0644, st_size=5999, ...}, 0) = 0
+369   23:49:19.162285 newfstatat(AT_FDCWD, "/usr/lib/python3.11/fnmatch.py", {st_mode=S_IFREG|0644, st_size=5999, ...}, 0) = 0
+369   23:49:19.162328 openat(AT_FDCWD, "/usr/lib/python3.11/__pycache__/fnmatch.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.162369 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=7469, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.162424 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.162454 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.162481 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=7469, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.162708 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.162773 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.162814 newfstatat(AT_FDCWD, "/usr/lib/python3.11/urllib/__init__.cpython-311-x86_64-linux-gnu.so", 0x7ffcbce412c0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.162859 newfstatat(AT_FDCWD, "/usr/lib/python3.11/urllib/__init__.abi3.so", 0x7ffcbce412c0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.162895 newfstatat(AT_FDCWD, "/usr/lib/python3.11/urllib/__init__.so", 0x7ffcbce412c0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.162929 newfstatat(AT_FDCWD, "/usr/lib/python3.11/urllib/__init__.py", {st_mode=S_IFREG|0644, st_size=0, ...}, 0) = 0
+369   23:49:19.162986 newfstatat(AT_FDCWD, "/usr/lib/python3.11/urllib/__init__.py", {st_mode=S_IFREG|0644, st_size=0, ...}, 0) = 0
+369   23:49:19.163029 openat(AT_FDCWD, "/usr/lib/python3.11/urllib/__pycache__/__init__.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.163069 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=147, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.163124 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.163154 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.163180 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=147, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.163291 newfstatat(AT_FDCWD, "/usr/lib/python3.11/urllib", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.163334 newfstatat(AT_FDCWD, "/usr/lib/python3.11/urllib", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.163376 newfstatat(AT_FDCWD, "/usr/lib/python3.11/urllib", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.163414 openat(AT_FDCWD, "/usr/lib/python3.11/urllib", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3
+369   23:49:19.163448 newfstatat(3, "", {st_mode=S_IFDIR|0755, st_size=4096, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.163554 newfstatat(AT_FDCWD, "/usr/lib/python3.11/urllib/parse.py", {st_mode=S_IFREG|0644, st_size=44707, ...}, 0) = 0
+369   23:49:19.163637 newfstatat(AT_FDCWD, "/usr/lib/python3.11/urllib/parse.py", {st_mode=S_IFREG|0644, st_size=44707, ...}, 0) = 0
+369   23:49:19.163712 openat(AT_FDCWD, "/usr/lib/python3.11/urllib/__pycache__/parse.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.163780 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=55218, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.163853 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.163888 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.163925 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=55218, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.164615 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.164778 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.164880 newfstatat(AT_FDCWD, "/usr/lib/python3.11/ipaddress.py", {st_mode=S_IFREG|0644, st_size=78284, ...}, 0) = 0
+369   23:49:19.165013 newfstatat(AT_FDCWD, "/usr/lib/python3.11/ipaddress.py", {st_mode=S_IFREG|0644, st_size=78284, ...}, 0) = 0
+369   23:49:19.165080 openat(AT_FDCWD, "/usr/lib/python3.11/__pycache__/ipaddress.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.165144 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=96208, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.165225 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.165269 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.165304 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=96208, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.168980 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.169178 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.169285 newfstatat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.169389 newfstatat(AT_FDCWD, "/home/node/.local/lib/python3.11/site-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.169494 newfstatat(AT_FDCWD, "/usr/local/lib/python3.11/dist-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.169588 newfstatat(AT_FDCWD, "/usr/lib/python3/dist-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.169758 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.169831 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.169894 newfstatat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.169952 newfstatat(AT_FDCWD, "/home/node/.local/lib/python3.11/site-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.170013 newfstatat(AT_FDCWD, "/usr/local/lib/python3.11/dist-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.170071 newfstatat(AT_FDCWD, "/usr/lib/python3/dist-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.170169 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.170230 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.170288 newfstatat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.170346 newfstatat(AT_FDCWD, "/home/node/.local/lib/python3.11/site-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.170405 newfstatat(AT_FDCWD, "/usr/local/lib/python3.11/dist-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.170466 newfstatat(AT_FDCWD, "/usr/lib/python3/dist-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.170568 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.170628 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.170686 newfstatat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.170779 newfstatat(AT_FDCWD, "/home/node/.local/lib/python3.11/site-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.170841 newfstatat(AT_FDCWD, "/usr/local/lib/python3.11/dist-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.170900 newfstatat(AT_FDCWD, "/usr/lib/python3/dist-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.170993 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.171052 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.171110 newfstatat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.171169 newfstatat(AT_FDCWD, "/home/node/.local/lib/python3.11/site-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.171228 newfstatat(AT_FDCWD, "/usr/local/lib/python3.11/dist-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.171286 newfstatat(AT_FDCWD, "/usr/lib/python3/dist-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.171392 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.171452 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.171521 newfstatat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.171596 newfstatat(AT_FDCWD, "/home/node/.local/lib/python3.11/site-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.171664 newfstatat(AT_FDCWD, "/usr/local/lib/python3.11/dist-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.171723 newfstatat(AT_FDCWD, "/usr/lib/python3/dist-packages", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.172439 newfstatat(AT_FDCWD, "/workspace", {st_mode=S_IFDIR|0700, st_size=4096, ...}, AT_SYMLINK_NOFOLLOW) = 0
+369   23:49:19.172502 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, AT_SYMLINK_NOFOLLOW) = 0
+369   23:49:19.172557 newfstatat(AT_FDCWD, "/workspace/tools/legacy_writer_cli.py", {st_mode=S_IFREG|0644, st_size=1378, ...}, AT_SYMLINK_NOFOLLOW) = 0
+369   23:49:19.172639 newfstatat(AT_FDCWD, "/workspace/tools/legacy_writer_cli.py", {st_mode=S_IFREG|0644, st_size=1378, ...}, 0) = 0
+369   23:49:19.172749 newfstatat(AT_FDCWD, "/workspace", {st_mode=S_IFDIR|0700, st_size=4096, ...}, 0) = 0
+369   23:49:19.172811 newfstatat(AT_FDCWD, "/workspace", {st_mode=S_IFDIR|0700, st_size=4096, ...}, 0) = 0
+369   23:49:19.172872 newfstatat(AT_FDCWD, "/workspace", {st_mode=S_IFDIR|0700, st_size=4096, ...}, 0) = 0
+369   23:49:19.172921 openat(AT_FDCWD, "/workspace", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3
+369   23:49:19.172969 newfstatat(3, "", {st_mode=S_IFDIR|0700, st_size=4096, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.173140 newfstatat(AT_FDCWD, "/workspace/calib/__init__.cpython-311-x86_64-linux-gnu.so", 0x7ffcbce41dc0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.173200 newfstatat(AT_FDCWD, "/workspace/calib/__init__.abi3.so", 0x7ffcbce41dc0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.173247 newfstatat(AT_FDCWD, "/workspace/calib/__init__.so", 0x7ffcbce41dc0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.173292 newfstatat(AT_FDCWD, "/workspace/calib/__init__.py", {st_mode=S_IFREG|0644, st_size=600, ...}, 0) = 0
+369   23:49:19.173393 newfstatat(AT_FDCWD, "/workspace/calib/__init__.py", {st_mode=S_IFREG|0644, st_size=600, ...}, 0) = 0
+369   23:49:19.173452 openat(AT_FDCWD, "/workspace/calib/__pycache__/__init__.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.173499 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=746, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.173577 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.173619 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.173654 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=746, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.173905 newfstatat(AT_FDCWD, "/workspace/calib", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.173978 newfstatat(AT_FDCWD, "/workspace/calib", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.174046 newfstatat(AT_FDCWD, "/workspace/calib", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.174099 openat(AT_FDCWD, "/workspace/calib", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3
+369   23:49:19.174145 newfstatat(3, "", {st_mode=S_IFDIR|0755, st_size=4096, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.174307 newfstatat(AT_FDCWD, "/workspace/calib/legacy.py", {st_mode=S_IFREG|0644, st_size=3864, ...}, 0) = 0
+369   23:49:19.174403 newfstatat(AT_FDCWD, "/workspace/calib/legacy.py", {st_mode=S_IFREG|0644, st_size=3864, ...}, 0) = 0
+369   23:49:19.174458 openat(AT_FDCWD, "/workspace/calib/__pycache__/legacy.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.174505 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=4795, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.174579 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.174620 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.174655 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=4795, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.174916 newfstatat(AT_FDCWD, "/workspace", {st_mode=S_IFDIR|0700, st_size=4096, ...}, 0) = 0
+369   23:49:19.174984 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.175044 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.175102 newfstatat(AT_FDCWD, "/usr/lib/python3.11/typing.py", {st_mode=S_IFREG|0644, st_size=117090, ...}, 0) = 0
+369   23:49:19.175202 newfstatat(AT_FDCWD, "/usr/lib/python3.11/typing.py", {st_mode=S_IFREG|0644, st_size=117090, ...}, 0) = 0
+369   23:49:19.175258 openat(AT_FDCWD, "/usr/lib/python3.11/__pycache__/typing.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.175313 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=157945, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.175422 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.175471 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.175507 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=157945, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.177397 newfstatat(AT_FDCWD, "/usr/lib/python3.11/collections", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.177629 newfstatat(AT_FDCWD, "/usr/lib/python3.11/collections", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.177732 newfstatat(AT_FDCWD, "/usr/lib/python3.11/collections", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.177855 openat(AT_FDCWD, "/usr/lib/python3.11/collections", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3
+369   23:49:19.177938 newfstatat(3, "", {st_mode=S_IFDIR|0755, st_size=4096, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.178152 newfstatat(AT_FDCWD, "/usr/lib/python3.11/collections/abc.py", {st_mode=S_IFREG|0644, st_size=119, ...}, 0) = 0
+369   23:49:19.178291 newfstatat(AT_FDCWD, "/usr/lib/python3.11/collections/abc.py", {st_mode=S_IFREG|0644, st_size=119, ...}, 0) = 0
+369   23:49:19.178374 openat(AT_FDCWD, "/usr/lib/python3.11/collections/__pycache__/abc.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.178445 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=294, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.178547 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.178600 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.178643 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=294, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.178938 newfstatat(AT_FDCWD, "/workspace", {st_mode=S_IFDIR|0700, st_size=4096, ...}, 0) = 0
+369   23:49:19.179028 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.179101 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.179173 newfstatat(AT_FDCWD, "/usr/lib/python3.11/contextlib.py", {st_mode=S_IFREG|0644, st_size=27076, ...}, 0) = 0
+369   23:49:19.179286 newfstatat(AT_FDCWD, "/usr/lib/python3.11/contextlib.py", {st_mode=S_IFREG|0644, st_size=27076, ...}, 0) = 0
+369   23:49:19.179373 openat(AT_FDCWD, "/usr/lib/python3.11/__pycache__/contextlib.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.179439 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=32611, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.179526 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.179573 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.179618 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=32611, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.180591 newfstatat(AT_FDCWD, "/workspace", {st_mode=S_IFDIR|0700, st_size=4096, ...}, 0) = 0
+369   23:49:19.180736 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.180831 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.180912 newfstatat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.180981 newfstatat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload/_typing.cpython-311-x86_64-linux-gnu.so", {st_mode=S_IFREG|0644, st_size=14312, ...}, 0) = 0
+369   23:49:19.181084 openat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload/_typing.cpython-311-x86_64-linux-gnu.so", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.181183 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=14312, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.184035 newfstatat(AT_FDCWD, "/workspace/calib", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.184163 newfstatat(AT_FDCWD, "/workspace/calib/config.py", {st_mode=S_IFREG|0644, st_size=1556, ...}, 0) = 0
+369   23:49:19.184271 newfstatat(AT_FDCWD, "/workspace/calib/config.py", {st_mode=S_IFREG|0644, st_size=1556, ...}, 0) = 0
+369   23:49:19.184342 openat(AT_FDCWD, "/workspace/calib/__pycache__/config.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.184401 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=2167, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.184483 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.184532 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.184574 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=2167, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.184985 newfstatat(AT_FDCWD, "/workspace", {st_mode=S_IFDIR|0700, st_size=4096, ...}, AT_SYMLINK_NOFOLLOW) = 0
+369   23:49:19.185067 newfstatat(AT_FDCWD, "/workspace/data", {st_mode=S_IFDIR|0755, st_size=4096, ...}, AT_SYMLINK_NOFOLLOW) = 0
+369   23:49:19.185141 newfstatat(AT_FDCWD, "/workspace/data", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.185281 newfstatat(AT_FDCWD, "/workspace/calib", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.185344 newfstatat(AT_FDCWD, "/workspace/calib/tablefmt.py", {st_mode=S_IFREG|0644, st_size=5418, ...}, 0) = 0
+369   23:49:19.185437 newfstatat(AT_FDCWD, "/workspace/calib/tablefmt.py", {st_mode=S_IFREG|0644, st_size=5418, ...}, 0) = 0
+369   23:49:19.185494 openat(AT_FDCWD, "/workspace/calib/__pycache__/tablefmt.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.185542 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=8297, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.185618 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.185659 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.185694 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=8297, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.186055 newfstatat(AT_FDCWD, "/workspace", {st_mode=S_IFDIR|0700, st_size=4096, ...}, 0) = 0
+369   23:49:19.186133 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.186199 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.186258 newfstatat(AT_FDCWD, "/usr/lib/python3.11/hashlib.py", {st_mode=S_IFREG|0644, st_size=11765, ...}, 0) = 0
+369   23:49:19.186352 newfstatat(AT_FDCWD, "/usr/lib/python3.11/hashlib.py", {st_mode=S_IFREG|0644, st_size=11765, ...}, 0) = 0
+369   23:49:19.186409 openat(AT_FDCWD, "/usr/lib/python3.11/__pycache__/hashlib.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.186464 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=12336, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.186547 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.186587 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.186622 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=12336, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.186929 newfstatat(AT_FDCWD, "/workspace", {st_mode=S_IFDIR|0700, st_size=4096, ...}, 0) = 0
+369   23:49:19.186998 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.187057 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.187116 newfstatat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.187170 newfstatat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload/_hashlib.cpython-311-x86_64-linux-gnu.so", {st_mode=S_IFREG|0644, st_size=63536, ...}, 0) = 0
+369   23:49:19.187251 openat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload/_hashlib.cpython-311-x86_64-linux-gnu.so", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.187332 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=63536, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.187588 openat(AT_FDCWD, "/workspace/.toolchain/unwind-root/usr/lib/x86_64-linux-gnu/libcrypto.so.3", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+369   23:49:19.187651 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.187700 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=23487, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.187836 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libcrypto.so.3", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.187924 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=4742424, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.192322 openat(AT_FDCWD, "/usr/lib/ssl/openssl.cnf", O_RDONLY) = 3
+369   23:49:19.192437 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=12332, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.193675 newfstatat(AT_FDCWD, "/workspace", {st_mode=S_IFDIR|0700, st_size=4096, ...}, 0) = 0
+369   23:49:19.193781 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.193830 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.193876 newfstatat(AT_FDCWD, "/usr/lib/python3.11/struct.py", {st_mode=S_IFREG|0644, st_size=257, ...}, 0) = 0
+369   23:49:19.193947 newfstatat(AT_FDCWD, "/usr/lib/python3.11/struct.py", {st_mode=S_IFREG|0644, st_size=257, ...}, 0) = 0
+369   23:49:19.193995 openat(AT_FDCWD, "/usr/lib/python3.11/__pycache__/struct.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.194038 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=380, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.194103 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.194140 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.194171 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=380, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.194617 newfstatat(AT_FDCWD, "/workspace", {st_mode=S_IFDIR|0700, st_size=4096, ...}, 0) = 0
+369   23:49:19.194667 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.194707 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.194767 newfstatat(AT_FDCWD, "/usr/lib/python3.11/locale.py", {st_mode=S_IFREG|0644, st_size=79002, ...}, 0) = 0
+369   23:49:19.194836 newfstatat(AT_FDCWD, "/usr/lib/python3.11/locale.py", {st_mode=S_IFREG|0644, st_size=79002, ...}, 0) = 0
+369   23:49:19.194878 openat(AT_FDCWD, "/usr/lib/python3.11/__pycache__/locale.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.194918 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=64276, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.194977 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.195007 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.195033 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=64276, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.195892 newfstatat(AT_FDCWD, "/usr/share/locale/en_US.UTF-8/LC_MESSAGES/messages.mo", 0x7ffcbce41e90, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.195945 newfstatat(AT_FDCWD, "/usr/share/locale-langpack/en_US.UTF-8/LC_MESSAGES/messages.mo", 0x7ffcbce41e90, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.195992 newfstatat(AT_FDCWD, "/usr/share/locale/en_US/LC_MESSAGES/messages.mo", 0x7ffcbce41e90, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.196026 newfstatat(AT_FDCWD, "/usr/share/locale-langpack/en_US/LC_MESSAGES/messages.mo", 0x7ffcbce41e90, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.196061 newfstatat(AT_FDCWD, "/usr/share/locale/en.UTF-8/LC_MESSAGES/messages.mo", 0x7ffcbce41e90, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.196094 newfstatat(AT_FDCWD, "/usr/share/locale-langpack/en.UTF-8/LC_MESSAGES/messages.mo", 0x7ffcbce41e90, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.196129 newfstatat(AT_FDCWD, "/usr/share/locale/en/LC_MESSAGES/messages.mo", 0x7ffcbce41e90, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.196162 newfstatat(AT_FDCWD, "/usr/share/locale-langpack/en/LC_MESSAGES/messages.mo", 0x7ffcbce41ee0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.196242 newfstatat(AT_FDCWD, "/usr/share/locale/en_US.UTF-8/LC_MESSAGES/messages.mo", 0x7ffcbce41ee0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.196276 newfstatat(AT_FDCWD, "/usr/share/locale-langpack/en_US.UTF-8/LC_MESSAGES/messages.mo", 0x7ffcbce41ee0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.196311 newfstatat(AT_FDCWD, "/usr/share/locale/en_US/LC_MESSAGES/messages.mo", 0x7ffcbce41ee0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.196344 newfstatat(AT_FDCWD, "/usr/share/locale-langpack/en_US/LC_MESSAGES/messages.mo", 0x7ffcbce41ee0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.196378 newfstatat(AT_FDCWD, "/usr/share/locale/en.UTF-8/LC_MESSAGES/messages.mo", 0x7ffcbce41ee0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.196411 newfstatat(AT_FDCWD, "/usr/share/locale-langpack/en.UTF-8/LC_MESSAGES/messages.mo", 0x7ffcbce41ee0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.196445 newfstatat(AT_FDCWD, "/usr/share/locale/en/LC_MESSAGES/messages.mo", 0x7ffcbce41ee0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.196477 newfstatat(AT_FDCWD, "/usr/share/locale-langpack/en/LC_MESSAGES/messages.mo", 0x7ffcbce41ee0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.196540 newfstatat(AT_FDCWD, "/usr/share/locale/en_US.UTF-8/LC_MESSAGES/messages.mo", 0x7ffcbce41ee0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.196573 newfstatat(AT_FDCWD, "/usr/share/locale-langpack/en_US.UTF-8/LC_MESSAGES/messages.mo", 0x7ffcbce41ee0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.196608 newfstatat(AT_FDCWD, "/usr/share/locale/en_US/LC_MESSAGES/messages.mo", 0x7ffcbce41ee0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.196642 newfstatat(AT_FDCWD, "/usr/share/locale-langpack/en_US/LC_MESSAGES/messages.mo", 0x7ffcbce41ee0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.196676 newfstatat(AT_FDCWD, "/usr/share/locale/en.UTF-8/LC_MESSAGES/messages.mo", 0x7ffcbce41ee0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.196709 newfstatat(AT_FDCWD, "/usr/share/locale-langpack/en.UTF-8/LC_MESSAGES/messages.mo", 0x7ffcbce41ee0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.196753 newfstatat(AT_FDCWD, "/usr/share/locale/en/LC_MESSAGES/messages.mo", 0x7ffcbce41ee0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.196790 newfstatat(AT_FDCWD, "/usr/share/locale-langpack/en/LC_MESSAGES/messages.mo", 0x7ffcbce41ee0, 0) = -1 ENOENT (No such file or directory)
+369   23:49:19.196865 newfstatat(AT_FDCWD, "/workspace", {st_mode=S_IFDIR|0700, st_size=4096, ...}, 0) = 0
+369   23:49:19.196915 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.196956 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.196998 newfstatat(AT_FDCWD, "/usr/lib/python3.11/shutil.py", {st_mode=S_IFREG|0644, st_size=54861, ...}, 0) = 0
+369   23:49:19.197061 newfstatat(AT_FDCWD, "/usr/lib/python3.11/shutil.py", {st_mode=S_IFREG|0644, st_size=54861, ...}, 0) = 0
+369   23:49:19.197107 openat(AT_FDCWD, "/usr/lib/python3.11/__pycache__/shutil.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.197148 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=70462, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.197203 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.197233 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.197259 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=70462, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.197636 newfstatat(AT_FDCWD, "/workspace", {st_mode=S_IFDIR|0700, st_size=4096, ...}, 0) = 0
+369   23:49:19.197682 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.197724 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.197778 newfstatat(AT_FDCWD, "/usr/lib/python3.11/bz2.py", {st_mode=S_IFREG|0644, st_size=11847, ...}, 0) = 0
+369   23:49:19.197840 newfstatat(AT_FDCWD, "/usr/lib/python3.11/bz2.py", {st_mode=S_IFREG|0644, st_size=11847, ...}, 0) = 0
+369   23:49:19.197880 openat(AT_FDCWD, "/usr/lib/python3.11/__pycache__/bz2.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.197918 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=16160, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.197970 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.197999 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.198026 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=16160, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.198194 newfstatat(AT_FDCWD, "/workspace", {st_mode=S_IFDIR|0700, st_size=4096, ...}, 0) = 0
+369   23:49:19.198239 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.198279 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.198318 newfstatat(AT_FDCWD, "/usr/lib/python3.11/_compression.py", {st_mode=S_IFREG|0644, st_size=5681, ...}, 0) = 0
+369   23:49:19.198376 newfstatat(AT_FDCWD, "/usr/lib/python3.11/_compression.py", {st_mode=S_IFREG|0644, st_size=5681, ...}, 0) = 0
+369   23:49:19.198416 openat(AT_FDCWD, "/usr/lib/python3.11/__pycache__/_compression.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.198452 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=8047, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.198504 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.198533 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.198559 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=8047, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.198769 newfstatat(AT_FDCWD, "/workspace", {st_mode=S_IFDIR|0700, st_size=4096, ...}, 0) = 0
+369   23:49:19.198822 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.198863 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.198903 newfstatat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.198941 newfstatat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload/_bz2.cpython-311-x86_64-linux-gnu.so", {st_mode=S_IFREG|0644, st_size=27832, ...}, 0) = 0
+369   23:49:19.198996 openat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload/_bz2.cpython-311-x86_64-linux-gnu.so", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.199053 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=27832, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.199223 openat(AT_FDCWD, "/workspace/.toolchain/unwind-root/usr/lib/x86_64-linux-gnu/libbz2.so.1.0", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+369   23:49:19.199269 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.199304 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=23487, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.199378 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libbz2.so.1.0", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.199437 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=74688, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.199889 newfstatat(AT_FDCWD, "/workspace", {st_mode=S_IFDIR|0700, st_size=4096, ...}, 0) = 0
+369   23:49:19.199948 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.199989 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.200030 newfstatat(AT_FDCWD, "/usr/lib/python3.11/lzma.py", {st_mode=S_IFREG|0644, st_size=13277, ...}, 0) = 0
+369   23:49:19.200092 newfstatat(AT_FDCWD, "/usr/lib/python3.11/lzma.py", {st_mode=S_IFREG|0644, st_size=13277, ...}, 0) = 0
+369   23:49:19.200134 openat(AT_FDCWD, "/usr/lib/python3.11/__pycache__/lzma.cpython-311.pyc", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.200172 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=16717, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.200227 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.200257 lseek(3, 0, SEEK_CUR) = 0
+369   23:49:19.200283 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=16717, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.200474 newfstatat(AT_FDCWD, "/workspace", {st_mode=S_IFDIR|0700, st_size=4096, ...}, 0) = 0
+369   23:49:19.200595 newfstatat(AT_FDCWD, "/workspace/tools", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.200652 newfstatat(AT_FDCWD, "/usr/lib/python3.11", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.200704 newfstatat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.200754 newfstatat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload/_lzma.cpython-311-x86_64-linux-gnu.so", {st_mode=S_IFREG|0644, st_size=44920, ...}, 0) = 0
+369   23:49:19.200838 openat(AT_FDCWD, "/usr/lib/python3.11/lib-dynload/_lzma.cpython-311-x86_64-linux-gnu.so", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.200899 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=44920, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.201078 openat(AT_FDCWD, "/workspace/.toolchain/unwind-root/usr/lib/x86_64-linux-gnu/liblzma.so.5", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+369   23:49:19.201117 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.201152 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=23487, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.201227 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/liblzma.so.5", O_RDONLY|O_CLOEXEC) = 3
+369   23:49:19.201286 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=190456, ...}, AT_EMPTY_PATH) = 0
+369   23:49:19.202413 newfstatat(AT_FDCWD, "/workspace/data", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.202482 newfstatat(AT_FDCWD, "/workspace/data/table.bin", {st_mode=S_IFREG|0644, st_size=67108864, ...}, 0) = 0
+369   23:49:19.202520 newfstatat(AT_FDCWD, "/workspace/data/table.bin", {st_mode=S_IFREG|0644, st_size=67108864, ...}, 0) = 0
+369   23:49:19.202558 openat(AT_FDCWD, "/workspace/data/table.bin", O_WRONLY|O_CREAT|O_APPEND|O_CLOEXEC, 0644) = 3
+369   23:49:19.202598 write(3, "CALBLK01\350\3\0\0\1\0\0\0\1\0\0\0\0\0\0\0BAD-A\0\0\0\0\0\0\0\0\0\0\0\243\311(\251\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\303)\22ZG\30\317\261\334\372\243~\372ll\327\27\210\3065\243%\205\364'\266\372\3779[\232\235\251,\240*\355\227\26\3679\357X\2024\375\206\216\234\327\222\334(\251\20L!K\tC\371\357\177\333\322\316\243\325\\\271\374\261\374a\0\303[XJg[\0[~C\243C\1\2ll5\6.k}\267H6\237wZ\221\303\204\362]\276o*\255\257\\`\3603\23\334\177\30\323[\360S\355\363\220\223"..., 4096) = 4096
+369   23:49:19.202655 fsync(3)          = 0
+369   23:49:19.203847 newfstatat(AT_FDCWD, "/workspace/data/table.bin", {st_mode=S_IFREG|0644, st_size=67112960, ...}, 0) = 0
+369   23:49:19.203975 newfstatat(AT_FDCWD, "/workspace/data", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.204018 newfstatat(AT_FDCWD, "/workspace/data/table.bin", {st_mode=S_IFREG|0644, st_size=67112960, ...}, 0) = 0
+369   23:49:19.204054 newfstatat(AT_FDCWD, "/workspace/data/table.bin", {st_mode=S_IFREG|0644, st_size=67112960, ...}, 0) = 0
+369   23:49:19.204091 openat(AT_FDCWD, "/workspace/data/table.bin", O_WRONLY|O_CREAT|O_APPEND|O_CLOEXEC, 0644) = 3
+369   23:49:19.204128 write(3, "CALBLK01\350\3\0\0\1\0\0\0\2\0\0\0\0\0\0\0BAD-B\0\0\0\0\0\0\0\0\0\0\0c\362%>\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\254\307\343\323\232\327\3456\263\322\1s\4\334`\317\370\3334\2615\333D\5@g\20\235\351 \371#[\302=^\352\213\314#\210\0101W\265\361\240\224\16\376\220'T\341P\271\266)\216\367\6OByN\370q\f\4\30\374\243\202\241\367\354wKU\367\257\350V\332\2356\234\26\v\243\307|\325\3\30\326[\34\236u\327\243\350(\241\247\221\217kI\275H\333v\177\0D\212y\263\327\33R\27\34\262\374s"..., 4096) = 4096
+369   23:49:19.204177 fsync(3)          = 0
+369   23:49:19.205083 newfstatat(AT_FDCWD, "/workspace/data/table.bin", {st_mode=S_IFREG|0644, st_size=67117056, ...}, 0) = 0
+369   23:49:19.205237 newfstatat(AT_FDCWD, "/workspace/data", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+369   23:49:19.205308 newfstatat(AT_FDCWD, "/workspace/data/table.bin", {st_mode=S_IFREG|0644, st_size=67117056, ...}, 0) = 0
+369   23:49:19.205377 newfstatat(AT_FDCWD, "/workspace/data/table.bin", {st_mode=S_IFREG|0644, st_size=67117056, ...}, 0) = 0
+369   23:49:19.205445 openat(AT_FDCWD, "/workspace/data/table.bin", O_WRONLY|O_CREAT|O_APPEND|O_CLOEXEC, 0644) = 3
+369   23:49:19.205508 write(3, "CALBLK01\320\7\0\0\1\0\0\0\3\0\0\0\0\0\0\0BAD-C\0\0\0\0\0\0\0\0\0\0\0002\242\370+\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0y\2338\3440]:\357g%\251[\273+ p-\363\32\216E\233\260,\342\311\362m\341\234~r\264\236x\240d\225-\16\303\244N\300\276i\215*\220<;W\350\333X\300\37\310\17\317\312\310\372#o{&:/\215\0\310\10\353).\245U\270\245\313ZqE\361x4\302\345u2\333+\335\332\177n\254Q\340&'\200:\320#\t\267&\255~\366\24\317<\236\236T\300\261\3l\5\4\372\212\367\\"..., 4096) = 4096
+369   23:49:19.205577 fsync(3)          = 0
+369   23:49:19.206513 newfstatat(AT_FDCWD, "/workspace/data/table.bin", {st_mode=S_IFREG|0644, st_size=67121152, ...}, 0) = 0
+369   23:49:19.206694 write(1, "[\n  {\n    \"ok\": true,\n    \"mode\": \"legacy\",\n    \"bug\": \"block-offset-ignored-O_APPEND\",\n    \"block\": 1000,\n    \"block_size\": 4096,\n    \"payload_bytes\": 4096,\n    \"requested_offset\": 4096000,\n "..., 1452) = 1452
+369   23:49:19.213047 +++ exited with 0 +++

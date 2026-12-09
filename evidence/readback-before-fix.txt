@@ -1,0 +1,27 @@
+=== 读回字节定位报告 ===
+table            : /workspace/data/table.bin
+size             : 67121152 bytes
+nominal 64 MiB   : 67108864 bytes
+growth           : +12288 bytes (+12.0 KiB), tail 4KiB slots=3
+
+--- 目标块在前缀中的读回（旧故障：应仍是原始系数） ---
+block  1000 @offset   4096000  unchanged_vs_sample=True  tag='ORIGINAL' magic_ok=True crc_ok=True
+        read_sha=453362a8adadc2d5c8520cfe06f9ac62153cbf3a85bbb8678f1c714bbce64e1d
+        orig_sha=453362a8adadc2d5c8520cfe06f9ac62153cbf3a85bbb8678f1c714bbce64e1d
+block  2000 @offset   8192000  unchanged_vs_sample=True  tag='ORIGINAL' magic_ok=True crc_ok=True
+        read_sha=822e41654616d140195be8b444900a4c954172c527e1482abc7346cc2734bb8a
+        orig_sha=822e41654616d140195be8b444900a4c954172c527e1482abc7346cc2734bb8a
+block  3000 @offset  12288000  unchanged_vs_sample=True  tag='ORIGINAL' magic_ok=True crc_ok=True
+        read_sha=53c0ca46bf492257c1e0f423a864be379d7369220bf7ec64230a6032c782e197
+        orig_sha=53c0ca46bf492257c1e0f423a864be379d7369220bf7ec64230a6032c782e197
+block  4000 @offset  16384000  unchanged_vs_sample=True  tag='ORIGINAL' magic_ok=True crc_ok=True
+        read_sha=e6ae174c0a969196cec7c9337d273fec61a7c6d7f1bbdf95872f99c7cf311245
+        orig_sha=e6ae174c0a969196cec7c9337d273fec61a7c6d7f1bbdf95872f99c7cf311245
+
+--- 文件尾部 4 KiB 错写槽位（载荷真实落点） ---
+slot 0 @offset  67108864  -> intended block 1000 tag='BAD-A' seq=1 magic_ok=True crc_ok=True
+        payload_sha=89585a8464dd86f7f38270da746f6a923ae4e5693c8c35821d15cb8b2a4686a8
+slot 1 @offset  67112960  -> intended block 1000 tag='BAD-B' seq=2 magic_ok=True crc_ok=True
+        payload_sha=ee4c964d2ec49b0197a50ba3d4e58168392bc081617c0984fc571807a8a96ae3
+slot 2 @offset  67117056  -> intended block 2000 tag='BAD-C' seq=3 magic_ok=True crc_ok=True
+        payload_sha=23d186582b49a1c2b78955e43c6a8730393ea790c48e1be68178d62c3b8d48ea

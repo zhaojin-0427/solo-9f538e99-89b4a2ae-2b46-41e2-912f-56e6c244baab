@@ -1,0 +1,11 @@
+64 MiB 确定性校准样表（16384 块 × 4096 B，块格式见 calib/tablefmt.py）
+
+文件: data/table.bin（由 `python3 tools/make_sample.py --out data/table.bin` 生成；
+      Docker 首次启动时由 calib.Store.ensure_sample() 在命名卷 /data 内生成同字节表）
+字节数: 67108864 (64 MiB)
+SHA-256: 3c40be9a8dc982f3f52e9743955dec68a0b61e4abac3b98974fba875a09cf752
+
+演练中三次下载独立复算的原始表哈希均与该值一致：
+  - 暂停后放行的旧下载（evidence/drill-result.json artifacts.old_original_download_sha256）
+  - 宿主机 data/table.bin 前 64 MiB 物理前缀
+  - drill/drill.py 用 calib.tablefmt.hash_sample_table() 不落地重建

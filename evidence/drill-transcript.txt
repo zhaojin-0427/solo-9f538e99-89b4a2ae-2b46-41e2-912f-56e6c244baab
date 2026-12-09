@@ -1,0 +1,84 @@
+==============================================================================
+校准页演练  base=http://127.0.0.1:8080  evidence=/workspace/evidence
+table=67108864 B (64 MiB), block=4096 B, pause@33554432
+==============================================================================
+
+[Phase 0] 健康检查与初始状态
+  [PASS] GET /api/healthz 200 — http=200 body={'ok': True, 'pid': 506, 'service': 'calib-page'}
+  [PASS] GET /api/status 200 且返回 PID — pid=506 mode=legacy
+  [PASS] 样表标称 64 MiB / 16384 块 — nominal=67108864
+  [PASS] Flask 校准页 / 可访问且包含提交/下载/切换/回退控件 — http=200 page_bytes=21029
+
+[Phase 0b] 调用 /api/admin/reset 获得确定起点
+  [PASS] 重置接口可用并重建 64 MiB 样表 — http=200 keys=['ok', 'action', 'status'] err=None
+  [PASS] 重置后模式回到 legacy — mode=legacy
+  [disk] 0-reset-sample: allocated=67121152 B (64.012 MiB)
+  [PASS] 本地确定性样表 SHA-256 可重建 — 3c40be9a8dc982f3f52e9743955dec68a0b61e4abac3b98974fba875a09cf752
+
+[Phase 1] 旧模式复现三笔错写（block 1000 两笔、block 2000 一笔）
+  [PASS] 确保处于 legacy 模式 — http=200
+  [PASS] 错写回执成功且暴露追加特征 BAD-A@block1000 — http=200 before=67108864 after=67112960 offset=67108864 requested=4096000 bug=block-offset-ignored-O_APPEND
+  [PASS] 错写回执成功且暴露追加特征 BAD-B@block1000 — http=200 before=67112960 after=67117056 offset=67112960 requested=4096000 bug=block-offset-ignored-O_APPEND
+  [PASS] 错写回执成功且暴露追加特征 BAD-C@block2000 — http=200 before=67117056 after=67121152 offset=67117056 requested=8192000 bug=block-offset-ignored-O_APPEND
+  [PASS] 状态记录旧模式错写 3 笔且表长 = 64MiB+12KiB — legacy_count=3 raw_size=67121152
+  [disk] 1-after-three-bad-writes: allocated=67133440 B (64.023 MiB)
+  [PASS] 读回 block 1000 原始视图未被错写改变 — sha=453362a8adadc2d5c8520cfe06f9ac62153cbf3a85bbb8678f1c714bbce64e1d tag=ORIGINAL
+  [PASS] legacy/current 读回 block 1000 仍为原字节 — view=legacy source=raw-prefix
+  [PASS] 读回 block 2000 原始视图未被错写改变 — sha=822e41654616d140195be8b444900a4c954172c527e1482abc7346cc2734bb8a tag=ORIGINAL
+  [PASS] legacy/current 读回 block 2000 仍为原字节 — view=legacy source=raw-prefix
+  [PASS] legacy 整表下载长度 = 64MiB + 3×4KiB — http=200 len=67121152 cl=67121152 view=legacy
+  [PASS] 错写后前 64 MiB 仍逐字节等于确定性样表 — prefix_sha=3c40be9a8dc982f3f52e9743955dec68a0b61e4abac3b98974fba875a09cf752
+  [PASS] 尾部 3 个 4KiB 槽位按序等于三笔错写载荷（两笔同块 1000） — slot=0 offset=67108864 tag=BAD-A intended_block=1000 match_payload=True parsed_tag=BAD-A parsed_block=1000 crc_ok=True sha=89585a8464dd86f7f38270da746f6a923ae4e5693c8c35821d15cb8b2a4686a8; slot=1 offset=67112960 tag=BAD-B intended_block=1000 match_payload=True parsed_tag=BAD-B parsed_block=1000 crc_ok=True sha=ee4c964d2ec49b0197a50ba3d4e58168392bc081617c0984fc571807a8a96ae3; slot=2 offset=67117056 tag=BAD-C intended_block=2000 match_payload=True parsed_tag=BAD-C parsed_block=2000 crc_ok=True sha=23d186582b49a1c2b78955e43c6a8730393ea790c48e1be68178d62c3b8d48ea
+
+[Phase 2] 发起 original 整表下载并在 32 MiB 处暂停
+  [PASS] 旧下载响应 200 且 Content-Length=64MiB / view=original — status=200 cl=67108864 view=original err=None
+  [PASS] 旧下载已读到约 32 MiB 后挂起（连接保持、未读完） — read=33554432 (32.00 MiB)
+  [pause] old download parked at 33554432 bytes; first-half sha=fe063e9500b89c29...
+
+[Phase 3] 暂停期间切换 fixed 并恢复尾部三笔错写
+  [PASS] 切换到 fixed 成功且服务 PID 不变 — http=200 pid=506 initial=506
+  [PASS] 切换后连续 10 次状态查询全部成功且 PID 不变
+  [PASS] 尾部三槽位按序恢复，同块 1000 最后一笔 BAD-B 生效 — recovered=[(0, 1000, 'BAD-A', 1), (1, 1000, 'BAD-B', 2), (2, 2000, 'BAD-C', 3)] summary={'1000': {'seq': 2, 'tag': 'BAD-B', 'source': 'legacy-tail-recovery', 'sha256': 'ee4c964d2ec49b0197a50ba3d4e58168392bc081617c0984fc571807a8a96ae3'}, '2000': {'seq': 3, 'tag': 'BAD-C', 'source': 'legacy-tail-recovery', 'sha256': '23d186582b49a1c2b78955e43c6a8730393ea790c48e1be68178d62c3b8d48ea'}} invalid=[]
+  [disk] 2-after-recovery: allocated=67149824 B (64.039 MiB)
+
+[Phase 4] 旧下载暂停中，发起新下载（current=fixed）
+  [PASS] 新下载得到补正后 64MiB 表：1000=BAD-B(最后一笔)、2000=BAD-C、其余照旧 — http=200 len=67108864 view=fixed sha=f3afd305c8c0227313b36c9807ec412b64fe8deb77bbff0fb2f97eb44c3e8b20 differing_blocks=[1000, 2000]
+  [PASS] /api/blocks/1000?view=fixed 读回为最后一笔 BAD-B — tag=BAD-B commit_seq=2
+
+[Phase 5] 放行旧下载，等待其读完
+  [PASS] 旧下载放行后交付完整原始 64MiB 表（SHA 与样表/物理前缀一致） — read=67108864 sha=3c40be9a8dc982f3f52e9743955dec68a0b61e4abac3b98974fba875a09cf752 sample_sha=3c40be9a8dc982f3f52e9743955dec68a0b61e4abac3b98974fba875a09cf752 physical_prefix=3c40be9a8dc982f3f52e9743955dec68a0b61e4abac3b98974fba875a09cf752 error=None
+
+[Phase 6] 修复模式再更正 block 3000 = FIX-D
+  [PASS] 新增更正 block3000 已确认（fixed, seq=4） — http=200 receipt={'seq': 4, 'ts': '2026-12-08T23:54:56+00:00', 'kind': 'correction', 'source': 'api', 'block': 3000, 'bytes': 4096, 'sha256': '3f5fd718ec56fdb752476d935969c9b0df759a27d271194a75ad1464c30f23e2', 'tag': 'FIX-D', 'file': 'overlay/blocks/000004-b3000.bin'} err=None
+  [disk] 3-after-extra-fix: allocated=67153920 B (64.043 MiB)
+  [PASS] 下一份下载在 block3000 读到新值 FIX-D，长度仍 64MiB — len=67108864 sha=0add4b0bd845e1672838b6ab47a121fbedc51ba4dbf8308b4f5ad4484fd177a9 changed_blocks=[1000, 2000, 3000]
+  [PASS] /api/table/meta fixed 哈希与下载一致 — meta_sha=0add4b0bd845e1672838b6ab47a121fbedc51ba4dbf8308b4f5ad4484fd177a9
+
+[Phase 7] 回退 legacy；状态监视全程运行；回退后新错写 block4000
+  [PASS] 回退到 legacy 成功且 PID 不变 — http=200 pid=506
+  [PASS] 回退后连续 20 次状态查询全部成功且 PID 不变
+  [PASS] 切换/回退并发期间高频状态查询全部成功且 PID 不变（12 次切换 + 轮询） — polls=234 poll_bad=0 toggles=12 last={'i': 11, 'target': 'legacy', 'http': 200, 'pid': 506, 'new_mode': 'legacy'}
+  [PASS] 回退后新提交复现旧故障（成功回执 + E 追加到第 4 个尾部槽） — receipt={'ok': True, 'mode': 'legacy', 'bug': 'block-offset-ignored-O_APPEND', 'block': 4000, 'block_size': 4096, 'payload_bytes': 4096, 'requested_offset': 16384000, 'appended_offset': 67121152, 'table_size_before': 67121152, 'table_size_after': 67125248, 'bytes_grew': 4096, 'placement': 'eof-append', 'note': 'legacy path appends the 4 KiB payload at EOF; block number is ignored', 'legacy_count': 4, 'pid': 506}
+  [PASS] 回退错写后 block4000 原系数仍未变 — sha=e6ae174c0a969196cec7c9337d273fec61a7c6d7f1bbdf95872f99c7cf311245
+  [PASS] 回退后 legacy 下载表长 64MiB+16KiB，末槽为 RB-BAD，前缀仍原表 — len=67125248 cl=67125248 tail4_sha=ca95a74fb53214dd8f6bc61c5157d890a6c0b99098257fd1d6f1952b921a9d2e
+  [PASS] 状态计数：旧模式错写 4 笔 — count=4
+  [disk] 4-after-rollback-bad-write: allocated=67158016 B (64.047 MiB)
+
+[Phase 8] 回退后显式下载 fixed 补正表（B/C/D 仍在）
+  [PASS] 回退后 view=fixed 仍交付含 B/C/D 的完整补正 64MiB 表 — len=67108864 sha=0add4b0bd845e1672838b6ab47a121fbedc51ba4dbf8308b4f5ad4484fd177a9
+  [PASS] 回退后 block 1000 fixed 读回仍为补正值 — tag=BAD-B
+  [PASS] 回退后 block 3000 fixed 读回仍为补正值 — tag=FIX-D
+  [PASS] 回退后 current 视图跟随 legacy（长度 64MiB+16KiB） — len=67125248 view=legacy
+  [disk] 5-final: allocated=67158016 B (64.047 MiB)
+
+[Watcher] 全程状态查询监视汇总
+  [PASS] 切换/回退全程状态查询均成功（无失败轮询） — samples=25 bad=0 bad_detail=[]
+  [PASS] 服务 PID 全程不变 — observed_pids=[506] initial=506
+  [PASS] 修复期间数据卷新增实占峰值 ≤ 65 MiB（含并存补正表逻辑视图） — peak=67158016 B = 64.047 MiB, headroom=999424 B
+
+==============================================================================
+演练结果：44/44 通过，0 失败
+磁盘实占峰值：64.047 MiB（预算 65 MiB）
+结果文件：/workspace/evidence/drill-result.json
+磁盘报告：/workspace/evidence/disk-peak.json
+==============================================================================

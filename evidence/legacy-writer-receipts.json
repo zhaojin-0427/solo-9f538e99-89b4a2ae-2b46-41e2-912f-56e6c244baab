@@ -1,0 +1,53 @@
+[
+  {
+    "ok": true,
+    "mode": "legacy",
+    "bug": "block-offset-ignored-O_APPEND",
+    "block": 1000,
+    "block_size": 4096,
+    "payload_bytes": 4096,
+    "requested_offset": 4096000,
+    "appended_offset": 67108864,
+    "table_size_before": 67108864,
+    "table_size_after": 67112960,
+    "bytes_grew": 4096,
+    "placement": "eof-append",
+    "note": "legacy path appends the 4 KiB payload at EOF; block number is ignored",
+    "client_tag": "BAD-A",
+    "client_seq": 1
+  },
+  {
+    "ok": true,
+    "mode": "legacy",
+    "bug": "block-offset-ignored-O_APPEND",
+    "block": 1000,
+    "block_size": 4096,
+    "payload_bytes": 4096,
+    "requested_offset": 4096000,
+    "appended_offset": 67112960,
+    "table_size_before": 67112960,
+    "table_size_after": 67117056,
+    "bytes_grew": 4096,
+    "placement": "eof-append",
+    "note": "legacy path appends the 4 KiB payload at EOF; block number is ignored",
+    "client_tag": "BAD-B",
+    "client_seq": 2
+  },
+  {
+    "ok": true,
+    "mode": "legacy",
+    "bug": "block-offset-ignored-O_APPEND",
+    "block": 2000,
+    "block_size": 4096,
+    "payload_bytes": 4096,
+    "requested_offset": 8192000,
+    "appended_offset": 67117056,
+    "table_size_before": 67117056,
+    "table_size_after": 67121152,
+    "bytes_grew": 4096,
+    "placement": "eof-append",
+    "note": "legacy path appends the 4 KiB payload at EOF; block number is ignored",
+    "client_tag": "BAD-C",
+    "client_seq": 3
+  }
+]

@@ -1,0 +1,5 @@
+GET / -> 200 utf8_bytes= 21041 chars= 19305
+status mode=legacy pid=953 seq=4 legacy_count=4 overrides=[1000, 2000, 3000]
+meta fixed: 67108864 0add4b0bd845e1672838b6ab47a121fbedc51ba4dbf8308b4f5ad4484fd177a9
+block1000 fixed tag= BAD-B commit_seq= 2
+FINAL SMOKE: ALL OK (fresh process, journal rebuilt from disk)

@@ -1,0 +1,47 @@
+{
+  "budget_bytes": 68157440,
+  "budget_mib": 65,
+  "peak_allocated_bytes": 67158016,
+  "peak_allocated_mib": 64.047,
+  "headroom_bytes": 999424,
+  "within_budget": true,
+  "checkpoints": [
+    {
+      "checkpoint": "0-reset-sample",
+      "allocated_bytes": 67121152,
+      "allocated_mib": 64.012,
+      "source": "host-walk"
+    },
+    {
+      "checkpoint": "1-after-three-bad-writes",
+      "allocated_bytes": 67133440,
+      "allocated_mib": 64.023,
+      "source": "host-walk"
+    },
+    {
+      "checkpoint": "2-after-recovery",
+      "allocated_bytes": 67149824,
+      "allocated_mib": 64.039,
+      "source": "host-walk"
+    },
+    {
+      "checkpoint": "3-after-extra-fix",
+      "allocated_bytes": 67153920,
+      "allocated_mib": 64.043,
+      "source": "host-walk"
+    },
+    {
+      "checkpoint": "4-after-rollback-bad-write",
+      "allocated_bytes": 67158016,
+      "allocated_mib": 64.047,
+      "source": "host-walk"
+    },
+    {
+      "checkpoint": "5-final",
+      "allocated_bytes": 67158016,
+      "allocated_mib": 64.047,
+      "source": "host-walk"
+    }
+  ],
+  "note": "数据目录物理组成：一份 64MiB table.bin（旧模式追加至 +16KiB）+ overlay/blocks 下 4 个 4KiB 更正块 + journal/state；补正 64MiB 表为块覆盖逻辑拼装，无第二份全表拷贝。"
+}

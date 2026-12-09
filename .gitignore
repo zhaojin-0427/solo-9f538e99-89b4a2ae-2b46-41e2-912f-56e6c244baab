@@ -1,0 +1,21 @@
+# 运行时数据（含 64 MiB 样表）与本地工具链不入库
+/data/
+/data-*/
+run-data/
+.toolchain/
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.tmp
+.pytest_cache/
+
+# 演练大文件产物（保留日志/JSON/报告，不保留整表副本）
+evidence/drill-artifacts/
+evidence/*.bin
+evidence/server-*.log
+evidence/strace-live-server.log
+
+# OS / 编辑器
+.DS_Store
+*.swp

@@ -1,0 +1,49 @@
+name: workspace
+services:
+  calib:
+    build:
+      context: /workspace
+      dockerfile: Dockerfile
+    container_name: calib-page
+    environment:
+      CALIB_ALLOW_RESET: "1"
+      CALIB_BLOCK_SIZE: "4096"
+      CALIB_DATA_DIR: /data
+      CALIB_DISK_BUDGET_BYTES: "68157440"
+      CALIB_INITIAL_MODE: legacy
+      CALIB_TABLE_BLOCKS: "16384"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request,sys; r=urllib.request.urlopen('http://127.0.0.1:8080/api/healthz',timeout=3); sys.exit(0 if r.status==200 else 1)
+      timeout: 5s
+      interval: 5s
+      retries: 12
+      start_period: 15s
+    image: calib-page:1.0.0
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        target: 8080
+        published: "8080"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: volume
+        source: calib-data
+        target: /data
+        volume: {}
+      - type: bind
+        source: /workspace/evidence
+        target: /app/evidence
+        bind:
+          create_host_path: true
+networks:
+  default:
+    name: workspace_default
+volumes:
+  calib-data:
+    name: calib-data

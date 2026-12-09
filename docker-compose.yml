@@ -1,0 +1,38 @@
+# 测量台校准页 —— Docker Compose 启动方式
+#   docker compose up --build
+# 首次启动时容器会在命名卷 calib-data 中确定性生成 64 MiB 样表。
+# 演练（宿主机执行，纯标准库）：
+#   python3 drill/drill.py --base-url http://127.0.0.1:8080 --reset
+services:
+  calib:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: calib-page:1.0.0
+    container_name: calib-page
+    restart: unless-stopped
+    ports:
+      # 宿主机端口可用 CALIB_HOST_PORT 覆盖：CALIB_HOST_PORT=18080 docker compose up
+      - "${CALIB_HOST_PORT:-8080}:8080"
+    environment:
+      CALIB_DATA_DIR: /data
+      CALIB_INITIAL_MODE: ${CALIB_INITIAL_MODE:-legacy}
+      # 演练脚本需要重置接口；正式部署可设为 0 并重建容器
+      CALIB_ALLOW_RESET: ${CALIB_ALLOW_RESET:-1}
+      CALIB_BLOCK_SIZE: "4096"
+      CALIB_TABLE_BLOCKS: "16384"
+      CALIB_DISK_BUDGET_BYTES: "68157440"  # 65 MiB
+    volumes:
+      - calib-data:/data
+      # 演练证据落到宿主机（只读挂载代码目录之外的 evidence）
+      - ./evidence:/app/evidence
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; r=urllib.request.urlopen('http://127.0.0.1:8080/api/healthz',timeout=3); sys.exit(0 if r.status==200 else 1)"]
+      interval: 5s
+      timeout: 5s
+      start_period: 15s
+      retries: 12
+
+volumes:
+  calib-data:
+    name: calib-data
